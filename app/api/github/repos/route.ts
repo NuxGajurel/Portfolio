@@ -38,6 +38,17 @@ const LANGUAGE_COLORS: Record<string, string> = {
   Kotlin: "#A97BFF",
 };
 
+interface GitHubRestRepo {
+  id: number | string;
+  name: string;
+  description: string | null;
+  html_url: string;
+  stargazers_count?: number;
+  forks_count?: number;
+  pushed_at: string;
+  language: string | null;
+}
+
 async function fetchPublicRepos(username: string): Promise<RepoItem[]> {
   const res = await fetch(
     `https://api.github.com/users/${username}/repos?per_page=100&sort=updated`,
@@ -59,8 +70,8 @@ async function fetchPublicRepos(username: string): Promise<RepoItem[]> {
     return [];
   }
 
-  return rawRepos
-    .filter((repo: any) => {
+  return (rawRepos as GitHubRestRepo[])
+    .filter((repo) => {
       if (
         repo.name.toLowerCase() === username.toLowerCase() &&
         !repo.description &&
@@ -70,7 +81,7 @@ async function fetchPublicRepos(username: string): Promise<RepoItem[]> {
       }
       return true;
     })
-    .map((repo: any) => ({
+    .map((repo) => ({
       id: String(repo.id),
       name: repo.name,
       description: repo.description,

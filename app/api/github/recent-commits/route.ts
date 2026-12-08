@@ -91,6 +91,16 @@ const LANGUAGE_COLORS: Record<string, string> = {
   Kotlin: "#A97BFF",
 };
 
+interface GitHubRestRepo {
+  id: number | string;
+  name: string;
+  description: string | null;
+  html_url: string;
+  pushed_at: string;
+  language: string | null;
+  default_branch?: string;
+}
+
 async function fetchPublicRecentCommits(
   username: string
 ): Promise<ProjectCommitData[]> {
@@ -112,8 +122,8 @@ async function fetchPublicRecentCommits(
   const rawRepos = await reposRes.json();
   if (!Array.isArray(rawRepos)) return [];
 
-  const candidateRepos = rawRepos
-    .filter((repo: any) => {
+  const candidateRepos = (rawRepos as GitHubRestRepo[])
+    .filter((repo) => {
       if (
         repo.name.toLowerCase() === username.toLowerCase() &&
         !repo.description &&
@@ -126,7 +136,7 @@ async function fetchPublicRecentCommits(
     .slice(0, 5);
 
   const results = await Promise.allSettled(
-    candidateRepos.map(async (repo: any) => {
+    candidateRepos.map(async (repo) => {
       const commitsRes = await fetch(
         `https://api.github.com/repos/${username}/${repo.name}/commits?per_page=1`,
         {
@@ -147,7 +157,7 @@ async function fetchPublicRecentCommits(
         latest.commit?.committer?.date ||
         repo.pushed_at;
 
-      const project: ProjectCommitData & { _commitTime: number } = {
+      const project: ProjectCommitData = {
         id: String(repo.id),
         name: repo.name,
         description: repo.description,
@@ -175,9 +185,8 @@ async function fetchPublicRecentCommits(
             avatarUrl: latest.author?.avatar_url,
           },
         },
-        _commitTime: new Date(commitDate).getTime(),
       };
-      return project;
+      return { project, commitTime: new Date(commitDate).getTime() };
     })
   );
 
@@ -185,14 +194,15 @@ async function fetchPublicRecentCommits(
     .filter(
       (
         r
-      ): r is PromiseFulfilledResult<
-        ProjectCommitData & { _commitTime: number }
-      > => r.status === "fulfilled" && r.value !== null
+      ): r is PromiseFulfilledResult<{
+        project: ProjectCommitData;
+        commitTime: number;
+      }> => r.status === "fulfilled" && r.value !== null
     )
     .map((r) => r.value)
-    .sort((a, b) => b._commitTime - a._commitTime)
+    .sort((a, b) => b.commitTime - a.commitTime)
     .slice(0, 3)
-    .map(({ _commitTime, ...item }) => item);
+    .map((entry) => entry.project);
 
   return projects;
 }
@@ -264,7 +274,7 @@ export async function GET() {
 
         if (!json.errors || json.errors.length === 0) {
           const nodes = json.data?.user?.repositories?.nodes || [];
-          const candidateProjects: (ProjectCommitData & { _commitTime: number })[] = [];
+          const candidateProjects: { project: ProjectCommitData; commitTime: number }[] = [];
 
           for (const repo of nodes) {
             if (
@@ -279,31 +289,33 @@ export async function GET() {
             if (!commitNode || !commitNode.committedDate) continue;
 
             candidateProjects.push({
-              id: repo.id || repo.name,
-              name: repo.name,
-              description: repo.description,
-              url: repo.url,
-              pushedAt: repo.pushedAt,
-              primaryLanguage: repo.primaryLanguage,
-              defaultBranch: repo.defaultBranchRef?.name || "main",
-              commit: {
-                oid: commitNode.oid,
-                shortOid: commitNode.oid.slice(0, 7),
-                messageHeadline: commitNode.messageHeadline,
-                message: commitNode.message,
-                committedDate: commitNode.committedDate,
-                url: commitNode.url,
-                author: commitNode.author,
+              project: {
+                id: repo.id || repo.name,
+                name: repo.name,
+                description: repo.description,
+                url: repo.url,
+                pushedAt: repo.pushedAt,
+                primaryLanguage: repo.primaryLanguage,
+                defaultBranch: repo.defaultBranchRef?.name || "main",
+                commit: {
+                  oid: commitNode.oid,
+                  shortOid: commitNode.oid.slice(0, 7),
+                  messageHeadline: commitNode.messageHeadline,
+                  message: commitNode.message,
+                  committedDate: commitNode.committedDate,
+                  url: commitNode.url,
+                  author: commitNode.author,
+                },
               },
-              _commitTime: new Date(commitNode.committedDate).getTime(),
+              commitTime: new Date(commitNode.committedDate).getTime(),
             });
           }
 
-          candidateProjects.sort((a, b) => b._commitTime - a._commitTime);
+          candidateProjects.sort((a, b) => b.commitTime - a.commitTime);
 
           const projectCommits: ProjectCommitData[] = candidateProjects
             .slice(0, 3)
-            .map(({ _commitTime, ...item }) => item);
+            .map((entry) => entry.project);
 
           return NextResponse.json({
             projects: projectCommits,

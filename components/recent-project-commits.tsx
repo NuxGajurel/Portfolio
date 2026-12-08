@@ -63,15 +63,35 @@ export default function RecentProjectCommits() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchCommits = () => {
+  const loadCommits = async () => {
     setLoading(true);
     setError(null);
+    try {
+      const res = await fetch("/api/github/recent-commits");
+      if (!res.ok) throw new Error(`HTTP error ${res.status}`);
+      const data = await res.json();
+      if (data.error) {
+        setError(data.error);
+      } else {
+        setProjects(data.projects || []);
+      }
+    } catch (err) {
+      console.error("Failed to load recent commits:", err);
+      setError("Unable to load recent commits");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    let active = true;
     fetch("/api/github/recent-commits")
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP error ${res.status}`);
         return res.json();
       })
       .then((data) => {
+        if (!active) return;
         if (data.error) {
           setError(data.error);
         } else {
@@ -79,14 +99,17 @@ export default function RecentProjectCommits() {
         }
       })
       .catch((err) => {
+        if (!active) return;
         console.error("Failed to load recent commits:", err);
         setError("Unable to load recent commits");
       })
-      .finally(() => setLoading(false));
-  };
+      .finally(() => {
+        if (active) setLoading(false);
+      });
 
-  useEffect(() => {
-    fetchCommits();
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
@@ -127,7 +150,7 @@ export default function RecentProjectCommits() {
         <div className="p-4 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50/50 dark:bg-red-950/20 text-red-600 dark:text-red-400 text-sm flex items-center justify-between">
           <span>{error}</span>
           <button
-            onClick={fetchCommits}
+            onClick={loadCommits}
             className="text-xs underline font-medium"
           >
             Retry
