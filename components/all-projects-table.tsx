@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
-import { FiChevronDown, FiStar, FiGitBranch, FiExternalLink } from "react-icons/fi";
+import { FiChevronDown, FiArrowUpRight, FiSliders } from "react-icons/fi";
 
 export interface RepoItem {
   id: string;
@@ -93,38 +93,25 @@ export default function AllProjectsTable() {
 
   return (
     <section className="w-full space-y-3 pt-4">
-      {/* Subtitle matching screenshot: "Views and reactions across all blog posts." */}
-      <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400">
+      {/* Subtitle */}
+      <p className="text-sm text-gray-500 dark:text-zinc-400">
         Stars and activity across all repositories.
       </p>
 
       {/* Sort controls bar */}
       <div className="flex items-center justify-between pt-1 pb-1">
-        <span className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+        <span className="text-xs font-mono text-gray-400 dark:text-zinc-500">
           Sorted by {SORT_LABELS[sortBy]}
         </span>
 
-        {/* Sort button matching screenshot: [ ≡ Most Views ] */}
+        {/* Sort button */}
         <div className="relative" ref={dropdownRef}>
           <button
             type="button"
             onClick={() => setDropdownOpen((prev) => !prev)}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-200 hover:border-gray-300 dark:hover:border-gray-700 transition shadow-sm"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200/90 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 text-xs sm:text-sm font-medium text-gray-800 dark:text-zinc-200 hover:border-gray-300 dark:hover:border-zinc-700 transition cursor-pointer"
           >
-            {/* 3-bar sort icon matching screenshot */}
-            <svg
-              className="w-4 h-4 text-gray-600 dark:text-gray-400"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="4" y1="6" x2="20" y2="6" />
-              <line x1="4" y1="12" x2="16" y2="12" />
-              <line x1="4" y1="18" x2="11" y2="18" />
-            </svg>
+            <FiSliders className="w-3.5 h-3.5 text-gray-500 dark:text-zinc-400" />
             <span>{SORT_LABELS[sortBy]}</span>
             <FiChevronDown
               className={`w-3.5 h-3.5 text-gray-400 transition-transform duration-200 ${
@@ -135,7 +122,7 @@ export default function AllProjectsTable() {
 
           {/* Dropdown Menu */}
           {dropdownOpen && (
-            <div className="absolute right-0 mt-1.5 w-48 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-lg py-1.5 z-20">
+            <div className="absolute right-0 mt-1.5 w-48 rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-lg py-1 z-20">
               {(Object.keys(SORT_LABELS) as SortOption[]).map((option) => (
                 <button
                   key={option}
@@ -144,15 +131,15 @@ export default function AllProjectsTable() {
                     setSortBy(option);
                     setDropdownOpen(false);
                   }}
-                  className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm transition-colors flex items-center justify-between ${
+                  className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm transition-colors flex items-center justify-between cursor-pointer ${
                     sortBy === option
-                      ? "text-blue-600 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-950/20 font-medium"
-                      : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                      ? "text-gray-900 dark:text-white bg-gray-100/80 dark:bg-zinc-800 font-medium"
+                      : "text-gray-600 dark:text-zinc-400 hover:bg-gray-50 dark:hover:bg-zinc-800/50"
                   }`}
                 >
                   <span>{SORT_LABELS[option]}</span>
                   {sortBy === option && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-gray-900 dark:bg-white" />
                   )}
                 </button>
               ))}
@@ -224,13 +211,13 @@ export default function AllProjectsTable() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 group/link max-w-full"
                   >
-                    <span className="text-sm sm:text-base font-normal text-gray-900 dark:text-gray-100 group-hover/link:text-blue-500 dark:group-hover/link:text-blue-400 transition-colors truncate">
+                    <span className="text-sm sm:text-base font-normal text-gray-900 dark:text-gray-100 group-hover/link:underline underline-offset-4 decoration-gray-400 dark:decoration-zinc-500 transition-colors truncate">
                       {repo.name}
                     </span>
                     {repo.primaryLanguage && (
-                      <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-gray-400 dark:text-gray-500 shrink-0">
+                      <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-mono text-gray-400 dark:text-zinc-500 shrink-0">
                         <span
-                          className="w-2 h-2 rounded-full inline-block"
+                          className="w-1.5 h-1.5 rounded-full inline-block"
                           style={{
                             backgroundColor:
                               repo.primaryLanguage.color || "#888",
@@ -239,7 +226,7 @@ export default function AllProjectsTable() {
                         {repo.primaryLanguage.name}
                       </span>
                     )}
-                    <FiExternalLink className="w-3.5 h-3.5 text-gray-300 dark:text-gray-600 opacity-0 group-hover/link:opacity-100 transition-opacity shrink-0" />
+                    <FiArrowUpRight className="w-3.5 h-3.5 text-gray-400 dark:text-zinc-500 opacity-0 group-hover/link:opacity-100 transition-opacity shrink-0" />
                   </a>
                 </div>
 

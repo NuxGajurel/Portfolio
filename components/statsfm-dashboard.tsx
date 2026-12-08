@@ -309,7 +309,7 @@ export default function StatsFmDashboard() {
             </p>
           </div>
 
-          <div className="rounded-xl overflow-hidden border border-gray-200/70 dark:border-zinc-800/80 bg-zinc-950">
+          <div className="rounded-xl overflow-hidden border border-gray-200/70 dark:border-zinc-800/80 bg-gray-100 dark:bg-zinc-900">
             <div className="grid grid-cols-2 sm:grid-cols-4 sm:grid-rows-2 gap-0">
               {topArtists.map((artist, idx) => {
                 const isHero = idx === 0;
@@ -319,7 +319,7 @@ export default function StatsFmDashboard() {
                     href={artist.spotifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`group relative overflow-hidden bg-zinc-900 block aspect-square ${
+                    className={`group relative overflow-hidden bg-gray-100 dark:bg-zinc-900 block aspect-square ${
                       isHero ? "col-span-2 sm:row-span-2" : "col-span-1"
                     }`}
                   >
@@ -337,18 +337,19 @@ export default function StatsFmDashboard() {
                         className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-zinc-800 text-zinc-500">
+                      <div className="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-zinc-800 text-gray-400 dark:text-zinc-500">
                         <FiMusic className="w-6 h-6" />
                       </div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                    <span
-                      className={`absolute bottom-2.5 left-3 right-3 text-white font-semibold truncate drop-shadow-sm ${
-                        isHero ? "text-lg sm:text-xl" : "text-xs sm:text-sm"
-                      }`}
-                    >
-                      {artist.name}
-                    </span>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex items-end p-3">
+                      <span
+                        className={`text-white font-semibold truncate drop-shadow-sm translate-y-1 group-hover:translate-y-0 transition-transform duration-300 ${
+                          isHero ? "text-lg sm:text-xl" : "text-xs sm:text-sm"
+                        }`}
+                      >
+                        {artist.name}
+                      </span>
+                    </div>
                   </a>
                 );
               })}
@@ -380,7 +381,7 @@ export default function StatsFmDashboard() {
             </p>
           </div>
 
-          <div className="rounded-xl overflow-hidden border border-gray-200/70 dark:border-zinc-800/80 bg-zinc-950">
+          <div className="rounded-xl overflow-hidden border border-gray-200/70 dark:border-zinc-800/80 bg-gray-100 dark:bg-zinc-900">
             <div className="grid grid-cols-2 sm:grid-cols-4 sm:grid-rows-2 gap-0">
               {topAlbums.map((album, idx) => {
                 const isHero = idx === 0;
@@ -390,7 +391,7 @@ export default function StatsFmDashboard() {
                     href={album.spotifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`group relative overflow-hidden bg-zinc-900 block aspect-square ${
+                    className={`group relative overflow-hidden bg-gray-100 dark:bg-zinc-900 block aspect-square ${
                       isHero ? "col-span-2 sm:row-span-2" : "col-span-1"
                     }`}
                   >
@@ -408,22 +409,23 @@ export default function StatsFmDashboard() {
                         className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-zinc-800 text-zinc-500">
+                      <div className="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-zinc-800 text-gray-400 dark:text-zinc-500">
                         <FiMusic className="w-6 h-6" />
                       </div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                    <div className="absolute bottom-2.5 left-3 right-3">
-                      <p
-                        className={`text-white font-semibold truncate drop-shadow-sm ${
-                          isHero ? "text-lg sm:text-xl" : "text-xs sm:text-sm"
-                        }`}
-                      >
-                        {album.name}
-                      </p>
-                      <p className="text-[11px] sm:text-xs text-white/80 truncate">
-                        {album.artistName}
-                      </p>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex items-end p-3">
+                      <div className="min-w-0 w-full translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
+                        <p
+                          className={`text-white font-semibold truncate drop-shadow-sm ${
+                            isHero ? "text-lg sm:text-xl" : "text-xs sm:text-sm"
+                          }`}
+                        >
+                          {album.name}
+                        </p>
+                        <p className="text-[11px] sm:text-xs text-white/80 truncate">
+                          {album.artistName}
+                        </p>
+                      </div>
                     </div>
                   </a>
                 );

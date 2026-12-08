@@ -145,14 +145,14 @@ export default function GitHubContributions() {
 
       {/* Loading Skeleton */}
       {loading && (
-        <div className="w-full overflow-x-auto py-2">
-          <div className="flex gap-[3px] min-w-max">
+        <div className="w-full py-2">
+          <div className="grid grid-flow-col auto-cols-fr gap-[1.5px] sm:gap-[3px] w-full">
             {Array.from({ length: 53 }).map((_, wi) => (
-              <div key={wi} className="flex flex-col gap-[3px]">
+              <div key={wi} className="flex flex-col gap-[1.5px] sm:gap-[3px]">
                 {Array.from({ length: 7 }).map((_, di) => (
                   <div
                     key={di}
-                    className="w-[11px] h-[11px] rounded-[3px] bg-gray-100 dark:bg-gray-800 animate-pulse"
+                    className="w-full aspect-square rounded-[1.5px] sm:rounded-[3px] bg-gray-100 dark:bg-gray-800 animate-pulse"
                     style={{ animationDelay: `${(wi * 7 + di) * 4}ms` }}
                   />
                 ))}
@@ -171,7 +171,7 @@ export default function GitHubContributions() {
 
       {/* Graph */}
       {!loading && !error && data && weeks.length > 0 && (
-        <div ref={containerRef} className="relative w-full overflow-x-auto py-2">
+        <div ref={containerRef} className="relative w-full py-2">
           {/* Tooltip */}
           {tooltip.visible && (
             <div
@@ -195,15 +195,15 @@ export default function GitHubContributions() {
             </div>
           )}
 
-          <div className="flex gap-[3px] min-w-max">
+          <div className="grid grid-flow-col auto-cols-fr gap-[1.5px] sm:gap-[3px] w-full">
             {weeks.map((week, wi) => (
-              <div key={wi} className="flex flex-col gap-[3px]">
+              <div key={wi} className="flex flex-col gap-[1.5px] sm:gap-[3px]">
                 {week.map((day, di) => {
                   if (!day) {
                     return (
                       <div
                         key={di}
-                        className="w-[11px] h-[11px] rounded-[3px]"
+                        className="w-full aspect-square rounded-[1.5px] sm:rounded-[3px]"
                       />
                     );
                   }
@@ -211,7 +211,7 @@ export default function GitHubContributions() {
                   return (
                     <div
                       key={di}
-                      className={`w-[11px] h-[11px] rounded-[3px] cursor-pointer transition-transform duration-100 hover:scale-125 ${bg}`}
+                      className={`w-full aspect-square rounded-[1.5px] sm:rounded-[3px] cursor-pointer transition-transform duration-100 hover:scale-125 ${bg}`}
                       onMouseEnter={(e) => handleMouseEnter(e, day)}
                       onMouseLeave={handleMouseLeave}
                     />
