@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { IoCloseOutline } from "react-icons/io5";
 
-type PhotoSlot = "row1" | "row2" | "wide" | "tall";
+type PhotoSlot = "row1" | "square" | "wide" | "row3";
 
 interface PhotoItem {
   src: string;
@@ -16,9 +16,9 @@ interface PhotoItem {
 const images: PhotoItem[] = [
   {
     src: "/hamro.JPG",
-    title: "Team Godawari at Cyberutshab 2.0",
+    title: "Team Godawari at Cyberutsav 2.0",
     slot: "row1",
-    position: "object-[center_65%]",
+    position: "object-[center_62%]",
   },
   {
     src: "/00.jpg",
@@ -29,41 +29,47 @@ const images: PhotoItem[] = [
   {
     src: "/111.jpg",
     title: "Tongba Chowk , Dhankuta",
-    slot: "row2",
-    position: "object-[center_65%]",
+    slot: "square",
+    position: "object-[center_60%]",
   },
   {
     src: "/7.jpg",
     title: "Devghat",
-    slot: "row2",
+    slot: "square",
     position: "object-[center_65%]",
   },
   {
     src: "/school.jpg",
-    title: "Last Day of school (Kashal , Puskar , Siddhanta)",
+    title: "Last Day of school (Kashal,Puskar,Siddhanta)",
     slot: "wide",
     position: "object-[center_45%]",
   },
   {
     src: "/pokharama.jpeg",
     title: "Pokhara",
-    slot: "tall",
-    position: "object-[center_55%]",
+    slot: "row3",
+    position: "object-[center_62%]",
+  },
+  {
+    src: "/avyanta-intern.jpg",
+    title: "Intern Days in Avyanta Tech",
+    slot: "row3",
+    position: "object-[center_68%]",
   },
 ];
 
 const slotClasses: Record<PhotoSlot, string> = {
-  row1: "col-span-1 sm:col-span-6 aspect-square",
-  row2: "col-span-1 sm:col-span-6 aspect-[4/4.2]",
-  wide: "col-span-2 sm:col-span-7 aspect-[4/3] sm:aspect-auto sm:h-[260px] md:h-[290px]",
-  tall: "col-span-2 sm:col-span-5 aspect-[4/5] sm:aspect-auto sm:h-[260px] md:h-[290px]",
+  row1: "col-span-1 sm:col-span-2 aspect-[4/4.2] sm:aspect-auto sm:h-[240px] md:h-[260px]",
+  square: "col-span-1 aspect-square sm:aspect-auto sm:h-[160px] md:h-[172px]",
+  wide: "col-span-2 aspect-[2/1] sm:aspect-auto sm:h-[160px] md:h-[172px]",
+  row3: "col-span-1 sm:col-span-2 aspect-[4/4.2] sm:aspect-auto sm:h-[215px] md:h-[235px]",
 };
 
 const slotSizes: Record<PhotoSlot, string> = {
   row1: "(max-width: 640px) 50vw, 350px",
-  row2: "(max-width: 640px) 50vw, 350px",
-  wide: "(max-width: 640px) 100vw, 410px",
-  tall: "(max-width: 640px) 100vw, 290px",
+  square: "(max-width: 640px) 50vw, 175px",
+  wide: "(max-width: 640px) 100vw, 350px",
+  row3: "(max-width: 640px) 50vw, 350px",
 };
 
 const Page = () => {
@@ -99,7 +105,7 @@ const Page = () => {
           </motion.p>
         </header>
 
-        <div className="grid grid-cols-2 sm:grid-cols-12 gap-1.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
           {images.map((img, i) => (
             <motion.div
               key={img.src}
@@ -116,12 +122,6 @@ const Page = () => {
                 sizes={slotSizes[img.slot]}
                 className={`object-cover ${img.position ?? "object-center"} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
               />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5 sm:p-3">
-                <p className="text-white text-xs sm:text-sm font-medium leading-snug line-clamp-2 drop-shadow-sm">
-                  {img.title}
-                </p>
-              </div>
             </motion.div>
           ))}
         </div>
