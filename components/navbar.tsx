@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import { usePathname } from "next/navigation";
 import { Caveat } from "next/font/google";
 
 const caveat = Caveat({ subsets: ["latin"], weight: ["700"] });
+const emptySubscribe = () => () => {};
 
 const navLinks = [
   { name: "About", path: "/about" },
@@ -18,15 +19,23 @@ const navLinks = [
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const [visible, setVisible] = useState(true);
-  const lastScrollY = useRef(0);
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  const lastScrollY = useRef(0);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setOpen(false);
+    setVisible(true);
+  }
 
   useEffect(() => {
-    setOpen(false);
-    setMounted(true);
-    setVisible(true);
     lastScrollY.current = window.scrollY;
 
     const handleScroll = () => {

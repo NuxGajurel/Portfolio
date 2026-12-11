@@ -20,7 +20,7 @@ export async function sendEmail(formData: FormData) {
 
   try {
     const resend = new Resend(apiKey);
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>",
       to: ["nuxgajurel46@gmail.com"],
       replyTo: email,
@@ -45,9 +45,10 @@ export async function sendEmail(formData: FormData) {
     }
 
     return { success: "Message sent successfully!" };
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Server Error:", err);
-    return { error: err?.message || "An unexpected error occurred. Please try again later." };
+    const errorMessage = err instanceof Error ? err.message : "An unexpected error occurred. Please try again later.";
+    return { error: errorMessage };
   }
 }
 

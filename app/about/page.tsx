@@ -37,18 +37,6 @@ const page = () => {
       icons: <SiDailydotdev />,
     },
   ];
-  const Photo = {
-    name: "Nux Gajurel",
-    avatarUrl: "/end.jpg",
-  };
-  const school = {
-    name: "The Rising English Boarding School",
-    logoUrl: "/school.png",
-  };
-  const work = {
-    name: "Freelancing Web Developer",
-    logoUrl: "/work.webp",
-  };
 
   return (
     <div className="py-8 sm:py-12 antialiased">

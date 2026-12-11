@@ -535,9 +535,6 @@ export default function RootLayout({
             {/* Full-site background */}
             <div className="fixed inset-0 z-0 bg-[#fafafa] dark:bg-[#0a0a0a] transition-colors duration-500" />
 
-            {/* Dot pattern — full site background everywhere */}
-            <div className="dot-bg z-0" />
-
             <div className="relative z-10 min-h-screen flex flex-col bg-transparent transition-colors duration-500">
               <Navbar />
               <main className="flex-1 mx-auto max-w-3xl w-full px-4 sm:px-6 lg:px-8">{children}</main>

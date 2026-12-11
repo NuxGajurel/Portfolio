@@ -299,7 +299,7 @@ export default function Home() {
             "
           >
 
-            {visibleProjects.map((project, index) => {
+            {visibleProjects.map((project) => {
 
               /* Optional project properties */
               const projectDetails = project as typeof project & {
@@ -307,7 +307,6 @@ export default function Home() {
                 category?: string;
                 url?: string;
               };
-
 
               const projectCategory =
                 projectDetails.category ||
@@ -335,7 +334,6 @@ export default function Home() {
                   ===================================== */}
 
                   <div className="w-full">
-
 
                     {/* PROJECT NAME */}
                     <h3

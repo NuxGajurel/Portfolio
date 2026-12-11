@@ -48,8 +48,9 @@ const Page = () => {
         formElement.reset();
         setSubject("");
       }
-    } catch (error: any) {
-      setMessage({ type: "error", text: error?.message || "Something went wrong. Please try again." });
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Something went wrong. Please try again.";
+      setMessage({ type: "error", text: errorMessage });
     } finally {
       setIsPending(false);
     }
@@ -85,12 +86,12 @@ const Page = () => {
         <motion.section variants={itemVariants} className="space-y-4">
           <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Contact</h1>
           <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
-            It's currently{" "}
+            It&apos;s currently{" "}
             <span className="font-medium text-black dark:text-white">
               {time || "--:--"}
             </span>{" "}
             here in Biratchowk, Nepal.
-            Feel free to reach out but please don't just say hello. I will get
+            Feel free to reach out but please don&apos;t just say hello. I will get
             back to you as soon as possible.
           </p>
         </motion.section>
