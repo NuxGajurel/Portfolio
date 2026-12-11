@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Instrument_Serif } from "next/font/google";
 
 import { projects } from "@/data/projects";
+import { HomeBlogSection } from "@/components/home-blog-section";
 import { SongQuote } from "@/components/song-quote";
 
 /* =========================================================
@@ -515,6 +516,12 @@ export default function Home() {
           </div>
 
         </section>
+
+        {/* =================================================
+            BLOG SECTION ("Notes from the keyboard")
+        ================================================= */}
+
+        <HomeBlogSection />
 
         {/* =================================================
             SONG & MEMORY NOTE

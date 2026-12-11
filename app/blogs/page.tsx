@@ -1,80 +1,32 @@
-"use client";
-
 import Link from "next/link";
-import { Instrument_Serif } from "next/font/google";
-import { useEffect, useState } from "react";
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
+import { blogPosts } from "@/data/blogs";
 
 export default function BlogsPage() {
-  const [dots, setDots] = useState("");
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setDots((prev) => (prev.length >= 3 ? "" : prev + "."));
-    }, 500);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <div
-      className={`${instrumentSerif.className} antialiased tracking-tight min-h-[60vh] flex flex-col items-center justify-center text-center px-4 py-20`}
-    >
-      {/* 404 Number */}
-      <div className="relative mb-6 select-none">
-        <span className="text-[10rem] sm:text-[14rem] font-normal leading-none text-gray-100 dark:text-gray-900 tracking-tighter pointer-events-none">
-          404
-        </span>
-        <span className="absolute inset-0 flex items-center justify-center text-[10rem] sm:text-[14rem] font-normal leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-gray-300 to-gray-500 dark:from-gray-600 dark:to-gray-800 blur-[2px]">
-          404
-        </span>
+    <section className="font-sans min-h-[70vh] py-10 sm:py-14 antialiased">
+      <div className="pb-4 border-b border-gray-200/80 dark:border-zinc-800">
+        <h1 className="font-sans text-sm sm:text-[15px] font-semibold text-gray-900 dark:text-white tracking-normal">
+          All Blogs
+        </h1>
       </div>
 
-      {/* Heading */}
-      <h1 className="text-4xl sm:text-5xl font-normal italic text-gray-900 dark:text-white mb-4 -mt-8 sm:-mt-12 relative z-10">
-        Coming Soon{dots}
-      </h1>
+      <div className="divide-y divide-gray-200/80 dark:divide-zinc-800 border-b border-gray-200/80 dark:border-zinc-800">
+        {blogPosts.map((post) => (
+          <Link
+            key={post.slug}
+            href={`/blogs/${post.slug}`}
+            className="group flex items-baseline justify-between gap-4 py-4 sm:py-4.5"
+          >
+            <span className="text-[15px] sm:text-base font-normal text-gray-900 dark:text-zinc-100 group-hover:text-gray-500 dark:group-hover:text-zinc-400 transition-colors">
+              {post.title}
+            </span>
 
-      {/* Subtext */}
-      <p className="text-lg sm:text-xl text-gray-500 dark:text-gray-400 leading-relaxed max-w-md font-sans antialiased tracking-normal mb-10">
-        The blog is still being written. Great things take time — check back
-        soon.
-      </p>
-
-      {/* Divider */}
-      <div className="flex items-center gap-4 mb-10 w-full max-w-xs">
-        <div className="flex-1 h-px bg-gray-200 dark:bg-gray-800" />
-        <span className="text-xs text-gray-400 dark:text-gray-600 font-sans tracking-widest uppercase">
-          meanwhile
-        </span>
-        <div className="flex-1 h-px bg-gray-200 dark:bg-gray-800" />
+            <span className="text-sm text-gray-400 dark:text-zinc-500 tabular-nums shrink-0">
+              {post.date}
+            </span>
+          </Link>
+        ))}
       </div>
-
-      {/* Navigation links */}
-      <div className="flex flex-col sm:flex-row items-center gap-3 font-sans">
-        <Link
-          href="/"
-          className="px-5 py-2.5 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-black text-sm font-medium hover:opacity-80 transition-opacity"
-        >
-          ← Back to Home
-        </Link>
-        <Link
-          href="/projects"
-          className="px-5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-800 text-sm font-medium text-gray-700 dark:text-gray-300 hover:border-gray-400 dark:hover:border-gray-600 hover:text-black dark:hover:text-white transition-all duration-200"
-        >
-          View Projects
-        </Link>
-        <Link
-          href="/about"
-          className="px-5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-800 text-sm font-medium text-gray-700 dark:text-gray-300 hover:border-gray-400 dark:hover:border-gray-600 hover:text-black dark:hover:text-white transition-all duration-200"
-        >
-          About Me
-        </Link>
-      </div>
-    </div>
+    </section>
   );
 }
