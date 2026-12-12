@@ -12,10 +12,10 @@ export default function DashboardPage() {
     <section className="min-h-screen py-8 sm:py-12">
       <div className="space-y-10">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-normal text-gray-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white tracking-tight">
             Dashboard
           </h1>
-          <p className="mt-2 text-gray-600 dark:text-gray-400">
+          <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
             GitHub contributions, daily.dev reading activity, and Spotify listening stats.
           </p>
         </div>

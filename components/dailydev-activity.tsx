@@ -124,10 +124,10 @@ export default function DailyDevActivity() {
       {/* Header matching GitHub Contribution Graph */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-gray-900 dark:text-white tracking-tight">
+          <h2 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white tracking-tight">
             Reading Activity
           </h2>
-          <p className="mt-1 text-sm sm:text-base text-gray-600 dark:text-gray-400">
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
             Articles read and learning streak on{" "}
             <a
               href={data?.profileUrl || "https://daily.dev/nuxgajurel"}

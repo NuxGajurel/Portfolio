@@ -166,15 +166,7 @@ export default function BlogArticleView({ post }: { post: BlogPost }) {
         })}
       </div>
 
-      {/* Footer Back Navigation */}
-      <div className="mt-14 pt-6 border-t border-gray-200/80 dark:border-zinc-800 flex items-center justify-between text-sm text-gray-500 dark:text-zinc-400">
-        <Link
-          href="/blogs"
-          className="inline-flex items-center gap-1.5 hover:text-gray-900 dark:hover:text-white transition-colors"
-        >
-          <FiArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to all blogs</span>
-        </Link>
+      <div className="mt-14 pt-6 border-t border-gray-200/80 dark:border-zinc-800 flex justify-end text-sm text-gray-500 dark:text-zinc-400">
         <span className="text-xs text-gray-400 dark:text-zinc-500">
           {post.readTime}
         </span>

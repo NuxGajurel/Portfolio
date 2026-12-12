@@ -3,13 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Caveat } from "next/font/google";
 import { IoCloseOutline } from "react-icons/io5";
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
 
 export const polaroidPhotos = [
   {
@@ -77,7 +71,7 @@ export const PolaroidSpread = () => {
               {photo.caption ? (
                 <div className="pt-2 sm:pt-2.5 flex items-center justify-center">
                   <span
-                    className={`${caveat.className} text-base sm:text-lg md:text-xl text-zinc-800 font-semibold tracking-wide select-none text-center transform -rotate-1`}
+                    className="text-base sm:text-lg md:text-xl text-zinc-800 font-semibold tracking-wide select-none text-center transform -rotate-1"
                   >
                     {photo.caption}
                   </span>
@@ -124,7 +118,7 @@ export const PolaroidSpread = () => {
                   priority
                 />
               </div>
-              <p className={`${caveat.className} text-2xl sm:text-3xl text-zinc-800 font-semibold mt-4 tracking-wide text-center`}>
+              <p className="text-2xl sm:text-3xl text-zinc-800 font-semibold mt-4 tracking-wide text-center">
                 {selectedPhoto.caption}
               </p>
             </motion.div>

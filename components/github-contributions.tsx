@@ -1,13 +1,6 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
-import { Instrument_Serif } from "next/font/google";
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-});
-
 type ContributionLevel =
   | "NONE"
   | "FIRST_QUARTILE"
@@ -125,11 +118,11 @@ export default function GitHubContributions() {
       {/* Title & Subtitle matching the screenshot */}
       <div>
         <h2
-          className={`${instrumentSerif.className} text-3xl sm:text-4xl text-gray-900 dark:text-white tracking-tight`}
+          className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white tracking-tight"
         >
           Contribution Graph
         </h2>
-        <p className="mt-1 text-sm sm:text-base text-gray-600 dark:text-gray-400">
+        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
           A quick view of my activity and open-source contribution streak on{" "}
           <a
             href="https://github.com/NuxGajurel"

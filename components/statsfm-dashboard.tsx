@@ -104,10 +104,10 @@ export default function StatsFmDashboard() {
       ================================================= */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-normal text-gray-900 dark:text-white tracking-tight">
+          <h2 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white tracking-tight">
             Recently Listened
           </h2>
-          <p className="mt-1 text-sm text-gray-500 dark:text-zinc-400">
+          <p className="mt-1 text-xs sm:text-sm text-gray-500 dark:text-zinc-400">
             The last few songs I played on Spotify, via{" "}
             <a
               href={data.profileUrl}
@@ -224,10 +224,10 @@ export default function StatsFmDashboard() {
       {topTracks.length > 0 && (
         <section className="space-y-4">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-normal text-gray-900 dark:text-white tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white tracking-tight">
               Top Tracks
             </h2>
-            <p className="mt-1 text-sm text-gray-500 dark:text-zinc-400">
+            <p className="mt-1 text-xs sm:text-sm text-gray-500 dark:text-zinc-400">
               The songs I&apos;ve played the most in the last four weeks, via{" "}
               <a
                 href={data.topTracksUrl}
@@ -292,10 +292,10 @@ export default function StatsFmDashboard() {
       {topArtists.length > 0 && (
         <section className="space-y-4">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-normal text-gray-900 dark:text-white tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white tracking-tight">
               Top Artists
             </h2>
-            <p className="mt-1 text-sm text-gray-500 dark:text-zinc-400">
+            <p className="mt-1 text-xs sm:text-sm text-gray-500 dark:text-zinc-400">
               Who I&apos;ve played the most in the last four weeks, via{" "}
               <a
                 href={data.topArtistsUrl}
@@ -364,10 +364,10 @@ export default function StatsFmDashboard() {
       {topAlbums.length > 0 && (
         <section className="space-y-4">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-normal text-gray-900 dark:text-white tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white tracking-tight">
               Top Albums
             </h2>
-            <p className="mt-1 text-sm text-gray-500 dark:text-zinc-400">
+            <p className="mt-1 text-xs sm:text-sm text-gray-500 dark:text-zinc-400">
               The albums I&apos;ve played the most in the last four weeks, via{" "}
               <a
                 href={data.profileUrl}
