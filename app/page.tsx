@@ -525,11 +525,11 @@ export default function Home() {
             SONG & MEMORY NOTE
         ================================================= */}
 
-        <SongQuote />
+        {/* <SongQuote /> */}
 
 
         {/* Draggable Pink Floyd CD Disc — can be carried and moved anywhere */}
-        <div className="flex justify-end mt-4 mb-2">
+        {/* <div className="flex justify-end mt-4 mb-2">
           <motion.div
             drag
             dragConstraints={false}
@@ -555,7 +555,7 @@ export default function Home() {
               />
             </motion.div>
           </motion.div>
-        </div>
+        </div> */}
 
       </div>
     </div>
