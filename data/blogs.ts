@@ -12,10 +12,297 @@ export interface BlogPost {
   isoDate: string;
   readTime: string;
   excerpt: string;
+  coverImage?: string;
   blocks: BlogBlock[];
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "agentic-ai-workflows",
+    title: "Agentic AI Workflows: The Future of Software Development Is Already Here",
+    date: "Dec 14, 2026",
+    isoDate: "2026-12-14T10:33:33+05:45",
+    readTime: "8 min read",
+    coverImage: "/asaihya.png",
+    excerpt:
+      "Agentic AI can plan, use tools, execute multi-step tasks, evaluate results, and improve along the way. Here is how agentic workflows work and why developers should understand them.",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "For years, AI tools have acted like smart assistants. You’d ask a question, get an answer, and continue working yourself.",
+      },
+      {
+        type: "paragraph",
+        text: "But a new era is emerging.",
+      },
+      {
+        type: "paragraph",
+        strong: true,
+        text: "Instead of simply responding to prompts, AI can now plan, reason, make decisions, use tools, and complete multi-step tasks with minimal human intervention.",
+      },
+      {
+        type: "paragraph",
+        text: "This shift is known as Agentic AI. If you’re a developer, understanding Agentic AI workflows today could give you a significant advantage over the next few years.",
+      },
+      {
+        type: "heading",
+        text: "What Is Agentic AI?",
+      },
+      {
+        type: "paragraph",
+        text: "Traditional AI waits for instructions. Agentic AI goes a step further—it can decide how to accomplish a goal.",
+      },
+      {
+        type: "paragraph",
+        text: "Instead of asking, “Write a login page,” you can ask:",
+      },
+      {
+        type: "paragraph",
+        strong: true,
+        text: "“Build a complete authentication system with email verification, database integration, unit tests, and deployment instructions.”",
+      },
+      {
+        type: "paragraph",
+        text: "An AI agent can break this into smaller tasks, execute them in order, verify the results, and adjust its approach if something fails. That’s an agentic workflow.",
+      },
+      {
+        type: "image",
+        src: "/asaihya.png",
+        alt: "Agentic AI Workflows infographic covering goals, planning, tools, execution, review, improvement, and future trends",
+        caption: "Agentic AI workflows move beyond a single prompt-response cycle.",
+      },
+      {
+        type: "heading",
+        text: "How Agentic AI Works",
+      },
+      {
+        type: "paragraph",
+        text: "Most agentic systems follow a continuous improvement cycle:",
+      },
+      {
+        type: "code",
+        code: `Goal\n  ↓\nPlan\n  ↓\nChoose Tools\n  ↓\nExecute Tasks\n  ↓\nReview Results\n  ↓\nImprove if Needed\n  ↓\nFinish`,
+      },
+      {
+        type: "paragraph",
+        text: "Instead of producing one response, the AI continuously evaluates its progress until it reaches the goal.",
+      },
+      {
+        type: "heading",
+        text: "The Building Blocks of an Agentic Workflow",
+      },
+      {
+        type: "heading",
+        text: "1. Goal",
+      },
+      {
+        type: "paragraph",
+        text: "Everything starts with an objective. It might be building a portfolio website, analyzing customer feedback, generating weekly reports, or fixing bugs in a codebase.",
+      },
+      {
+        type: "heading",
+        text: "2. Planning",
+      },
+      {
+        type: "paragraph",
+        text: "The AI divides the work into manageable tasks instead of attempting everything at once:",
+      },
+      {
+        type: "list",
+        items: [
+          "Create the project",
+          "Install dependencies",
+          "Generate components",
+          "Connect the API",
+          "Test functionality",
+          "Deploy",
+        ],
+      },
+      {
+        type: "heading",
+        text: "3. Tool Usage",
+      },
+      {
+        type: "paragraph",
+        text: "Modern AI agents can interact with code editors, browsers, databases, APIs, file systems, terminals, and documentation. This makes them capable of performing real work—not just generating text.",
+      },
+      {
+        type: "heading",
+        text: "4. Memory",
+      },
+      {
+        type: "paragraph",
+        text: "Unlike traditional chatbots, many AI agents remember previous steps. They know what they’ve completed, what failed, and what still needs attention.",
+      },
+      {
+        type: "heading",
+        text: "5. Reflection",
+      },
+      {
+        type: "paragraph",
+        text: "An agent can evaluate its own work by asking:",
+      },
+      {
+        type: "list",
+        items: [
+          "Did the code compile?",
+          "Did the tests pass?",
+          "Is there a simpler solution?",
+          "Should I retry?",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "This feedback loop often leads to better results than a single generated response.",
+      },
+      {
+        type: "heading",
+        text: "Real-World Examples",
+      },
+      {
+        type: "heading",
+        text: "Building a Full-Stack Application",
+      },
+      {
+        type: "paragraph",
+        text: "Imagine giving an AI this goal:",
+      },
+      {
+        type: "paragraph",
+        strong: true,
+        text: "“Build a task management app using Next.js, PostgreSQL, Prisma, and authentication.”",
+      },
+      {
+        type: "paragraph",
+        text: "An agent could create the project, install dependencies, design the database, build the UI, generate APIs, configure authentication, write tests, fix build errors, and prepare deployment.",
+      },
+      {
+        type: "heading",
+        text: "Bug Fixing",
+      },
+      {
+        type: "paragraph",
+        text: "If an application fails to build, an AI agent could read the error logs, search the codebase, identify the root cause, apply a fix, run the project again, and verify that the problem is resolved.",
+      },
+      {
+        type: "heading",
+        text: "Documentation",
+      },
+      {
+        type: "paragraph",
+        text: "An AI agent can analyze a codebase and generate README files, API documentation, architecture diagrams, and updates for outdated documentation.",
+      },
+      {
+        type: "heading",
+        text: "Why Developers Should Care",
+      },
+      {
+        type: "paragraph",
+        text: "Agentic AI isn’t about replacing developers. It’s about reducing repetitive work.",
+      },
+      {
+        type: "paragraph",
+        text: "Instead of spending hours on setup, configuration, and repetitive coding, developers can focus on architecture, problem-solving, product design, performance, security, and user experience.",
+      },
+      {
+        type: "paragraph",
+        text: "The role of developers is shifting from writing every line of code to directing, reviewing, and improving AI-assisted work.",
+      },
+      {
+        type: "heading",
+        text: "Benefits of Agentic Workflows",
+      },
+      {
+        type: "list",
+        items: [
+          "Faster development",
+          "Better automation",
+          "Reduced repetitive work",
+          "Continuous testing",
+          "Smarter debugging",
+          "Improved productivity",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Challenges",
+      },
+      {
+        type: "paragraph",
+        text: "Agentic AI isn’t perfect. Some common challenges include:",
+      },
+      {
+        type: "list",
+        items: [
+          "Incorrect assumptions",
+          "Hallucinated solutions",
+          "Security risks",
+          "Poor planning for complex tasks",
+          "Higher compute costs",
+          "The need for human oversight",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Developers still need to review outputs, validate changes, and make final decisions.",
+      },
+      {
+        type: "heading",
+        text: "Popular Tools Powering Agentic AI",
+      },
+      {
+        type: "paragraph",
+        text: "Several tools and platforms are bringing agentic workflows into everyday development:",
+      },
+      {
+        type: "list",
+        items: [
+          "ChatGPT",
+          "Claude Code",
+          "GitHub Copilot",
+          "Cursor",
+          "OpenHands",
+          "LangGraph",
+          "CrewAI",
+          "AutoGen",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Each takes a different approach, from autonomous coding assistants to frameworks for building multi-agent systems.",
+      },
+      {
+        type: "heading",
+        text: "What’s Next?",
+      },
+      {
+        type: "paragraph",
+        text: "We’re moving beyond AI that simply answers questions. The next generation of AI will collaborate with developers, manage complex projects, coordinate multiple specialized agents, learn from feedback, and integrate deeply with development tools.",
+      },
+      {
+        type: "heading",
+        text: "Final Thoughts",
+      },
+      {
+        type: "paragraph",
+        text: "Agentic AI is changing how software gets built.",
+      },
+      {
+        type: "paragraph",
+        strong: true,
+        text: "The biggest advantage won’t come from using AI for everything—it will come from knowing which tasks to automate and where human expertise still matters.",
+      },
+      {
+        type: "paragraph",
+        text: "The developers who thrive in the coming years will be those who can work with AI, guiding it toward the right outcomes while providing the creativity, critical thinking, and accountability that machines still can’t replace.",
+      },
+      {
+        type: "paragraph",
+        strong: true,
+        text: "Agentic AI isn’t the end of programming. It’s the beginning of a new way of programming.",
+      },
+    ],
+  },
   {
     slug: "what-i-wish-i-knew-before-learning-react",
     title: "What I Wish I Knew Before Learning React",

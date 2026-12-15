@@ -35,7 +35,7 @@ export async function generateMetadata({
       url: `https://nuxgajurel.com/blogs/${post.slug}`,
       images: [
         {
-          url: "/blogs/react-learning-guide.jpg",
+          url: post.coverImage ?? "/blogs/react-learning-guide.jpg",
           width: 1600,
           height: 900,
           alt: post.title,

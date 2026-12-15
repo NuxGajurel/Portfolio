@@ -46,13 +46,10 @@ export function HomeBlogSection() {
             <Link
               key={note.title}
               href={note.href}
-              className="group flex items-baseline justify-between gap-4 py-4"
+          className="group block py-4"
             >
               <span className="text-[15px] font-normal text-gray-900 dark:text-zinc-100 group-hover:text-gray-500 dark:group-hover:text-zinc-400 transition-colors">
                 {note.title}
-              </span>
-              <span className="text-sm text-gray-400 dark:text-zinc-500 tabular-nums shrink-0">
-                {note.date}
               </span>
             </Link>
           ))}
@@ -87,18 +84,9 @@ export function HomeBlogSection() {
                   href={note.href}
                   className="group block py-4 sm:py-5 first:pt-4"
                 >
-                  <div className="flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.12em] text-gray-400 dark:text-zinc-500">
-                    <span>{note.date}</span>
-                    <span>{note.readTime}</span>
-                  </div>
-
-                  <h3 className="mt-1.5 sm:mt-2 font-serif text-xl sm:text-2xl font-normal leading-snug text-gray-900 dark:text-white transition-transform duration-300 group-hover:translate-x-0.5">
+                  <h3 className="font-serif text-base sm:text-lg font-normal leading-snug text-gray-900 dark:text-white transition-transform duration-300 group-hover:translate-x-0.5">
                     {note.title}
                   </h3>
-
-                  <p className="mt-1.5 text-sm text-gray-500 dark:text-zinc-400 leading-relaxed">
-                    {note.excerpt}
-                  </p>
                 </Link>
               ))}
             </div>
