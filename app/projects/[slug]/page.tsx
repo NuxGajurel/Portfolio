@@ -42,10 +42,10 @@ export default function ProjectDetailPage() {
   if (!project) {
     return (
       <section className="min-h-[60vh] flex flex-col items-center justify-center text-center py-20 antialiased">
-        <h1 className="font-serif text-3xl sm:text-4xl font-normal text-gray-900 dark:text-white mb-3">
+        <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white mb-3">
           Project Not Found
         </h1>
-        <p className="text-sm sm:text-base text-gray-500 dark:text-zinc-400 mb-6">
+        <p className="text-base sm:text-lg text-gray-500 dark:text-zinc-400 mb-6">
           The project you are looking for does not exist.
         </p>
         <Link
@@ -76,11 +76,11 @@ export default function ProjectDetailPage() {
           {project.date.replace(".", "")}
         </p>
 
-        <h1 className="font-serif text-4xl sm:text-5xl font-normal text-gray-900 dark:text-white tracking-tight leading-tight mb-4">
+        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-gray-900 dark:text-white tracking-tight leading-tight mb-4">
           {project.name}
         </h1>
 
-        <p className="text-base sm:text-lg text-gray-600 dark:text-zinc-300 leading-relaxed max-w-2xl mb-6">
+        <p className="text-lg sm:text-xl text-gray-600 dark:text-zinc-300 leading-relaxed max-w-2xl mb-6">
           {project.fullDescription || project.description}
         </p>
 
