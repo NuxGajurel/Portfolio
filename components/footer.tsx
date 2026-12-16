@@ -79,12 +79,12 @@ const Footer = () => {
 
       <div className="mt-6">
         <Image
-          src="/navbarimage.png"
-          alt="Pixel art landscape of Nepal with mountains, temples, and trees"
+          src="/down.png"
+          alt="Pixel art landscape of Nepal with mountains, a stupa, a temple, and a kite"
           width={2176}
           height={722}
           sizes="(max-width: 1200px) 100vw, 1200px"
-          className="h-auto w-full dark:invert"
+          className="h-auto w-full"
         />
       </div>
     </footer>
