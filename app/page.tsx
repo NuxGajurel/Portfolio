@@ -14,7 +14,6 @@ import { SongQuote } from "@/components/song-quote";
 
 const Nux = {
   name: "Nux Gajurel",
-  illustrationUrl: "/boyy.png",
 };
 
 /* =========================================================
@@ -40,40 +39,41 @@ export default function Home() {
             HERO
         ================================================= */}
 
-        <section className="grid grid-cols-[minmax(0,1fr)_96px] sm:grid-cols-[minmax(0,1fr)_200px] md:grid-cols-[minmax(0,1fr)_220px] items-center gap-x-3 sm:gap-x-7 md:gap-x-9 mb-10 sm:mb-12">
+        <section className="home-hero grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_160px] items-center gap-y-5 sm:gap-x-7 mb-10 sm:mb-12 py-4 sm:py-6">
 
           {/* HERO CONTENT */}
-          <div className="min-w-0 self-center">
+          <div className="order-2 min-w-0 self-center text-left sm:order-1 sm:col-start-1 sm:row-start-1">
 
-            <h1 className="font-handwriting text-[clamp(1.35rem,6vw,1.8rem)] md:text-[38px] font-normal mb-1.5 sm:mb-2.5 leading-[1.15] tracking-tight text-gray-900 dark:text-white">
-              Nux Gajurel
+            <h1
+              className="mb-2 text-[clamp(2rem,7vw,2.8rem)] font-normal leading-[1.1] tracking-tight text-gray-900 dark:text-white sm:mb-3"
+              style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+            >
+              Hi, I&apos;m Nux Gajurel
             </h1>
 
-            <p className="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400">
-              Developer &amp;{" "}
-              <mark className="bg-[#fff19c] px-0.5 text-inherit dark:bg-yellow-300/30">
-                Student
-              </mark>
+            <p className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              Web developer &amp; Student
             </p>
 
-            <p className="mt-2.5 sm:mt-3.5 text-[12px] sm:text-sm leading-[1.5] text-gray-600 dark:text-gray-300">
-              I&apos;m Nux Gajurel, a full-stack developer with a passion for
-              creating things on the internet. I love coding, videography,
-              motion graphics, listening to music, and playing guitar.
+            <p className="mt-3.5 text-sm leading-[1.65] text-gray-600 dark:text-gray-300 sm:text-base">
+              I&apos;m a passionate full-stack developer from Biratchowk, Nepal
+              turning ideas into creative digital experiences. I love building
+              cool projects, exploring new technologies, solving real-world
+              problems, and pushing myself to learn something new every day.
             </p>
 
           </div>
 
           {/* AVATAR */}
-          <div className="justify-self-end self-center">
-            <div className="relative w-[96px] h-[120px] sm:w-[190px] sm:h-[220px] md:w-[210px] md:h-[240px]">
+          <div className="order-1 justify-self-start self-center sm:order-2 sm:col-start-2 sm:row-start-1 sm:justify-self-end">
+            <div className="relative h-36 w-36 overflow-hidden rounded-full sm:h-40 sm:w-40">
               <Image
-                src={Nux.illustrationUrl}
-                alt={`Chibi illustration of ${Nux.name}`}
+                src="/Nuxgajurel.jpg"
+                alt={`Portrait of ${Nux.name}`}
                 fill
                 priority
-                sizes="(max-width: 639px) 96px, (max-width: 767px) 190px, 210px"
-                className="object-contain"
+                sizes="(max-width: 639px) 144px, 160px"
+                className="object-cover"
               />
             </div>
 
