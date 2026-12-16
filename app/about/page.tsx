@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { SiDailydotdev } from "react-icons/si";
 
 const page = () => {
@@ -27,6 +27,11 @@ const page = () => {
       path: "https://app.daily.dev/nuxgajurel",
       icon: <SiDailydotdev />,
     },
+    {
+      name: "Email",
+      path: "mailto:nuxgajurel46@gmail.com",
+      icon: <FaEnvelope />,
+    },
   ];
 
   const work = [
@@ -48,7 +53,7 @@ const page = () => {
   return (
     <main className="py-6 sm:py-8 antialiased">
       <section>
-        <div className="relative aspect-[2.4/1] max-h-64 w-full overflow-hidden rounded-xl">
+        <div className="relative aspect-[3/2] max-h-64 w-full overflow-hidden rounded-2xl sm:aspect-[2.4/1]">
           <Image
             src="/FB_IMG_1737776432746.jpg"
             alt="Nawaraj Gajurel outdoors as a child"
