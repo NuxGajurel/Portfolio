@@ -1,24 +1,12 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { Instrument_Serif } from "next/font/google";
 
 import { projects } from "@/data/projects";
 import { HomeBlogSection } from "@/components/home-blog-section";
 import { SongQuote } from "@/components/song-quote";
-
-/* =========================================================
-   FONT
-========================================================= */
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
 
 /* =========================================================
    PROFILE
@@ -26,42 +14,19 @@ const instrumentSerif = Instrument_Serif({
 
 const Nux = {
   name: "Nux Gajurel",
-  avatarUrl: "/Nuxgajurel.jpg",
-  initials: "NG",
+  illustrationUrl: "/boyy.png",
 };
-
-/* =========================================================
-   ANIMATED NAME
-========================================================= */
-
-const alternatingNames = ["Nawaraj", "Nux"];
 
 /* =========================================================
    HOME
 ========================================================= */
 
 export default function Home() {
-  const [nameIndex, setNameIndex] = useState(0);
-
   /* Featured projects on home page: Mahalaxmi, Web Nepal, and Saral-Sewa */
   const homeProjectSlugs = ["mahalaxmi-traders", "web-nepal", "saral-sewa"];
   const visibleProjects = homeProjectSlugs
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is (typeof projects)[number] => Boolean(p));
-
-  /* =======================================================
-     NAME ANIMATION
-  ======================================================= */
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setNameIndex(
-        (prev) => (prev + 1) % alternatingNames.length
-      );
-    }, 2500);
-
-    return () => clearInterval(interval);
-  }, []);
 
   /* =======================================================
      PAGE
@@ -75,108 +40,42 @@ export default function Home() {
             HERO
         ================================================= */}
 
-        <section className="flex flex-col-reverse sm:flex-row items-start gap-6 mb-8 sm:mb-10">
+        <section className="grid grid-cols-[minmax(0,1fr)_96px] sm:grid-cols-[minmax(0,1fr)_200px] md:grid-cols-[minmax(0,1fr)_220px] items-center gap-x-3 sm:gap-x-7 md:gap-x-9 mb-10 sm:mb-12">
 
           {/* HERO CONTENT */}
-          <div className="flex-1">
+          <div className="min-w-0 self-center">
 
-            <h1
-              className={`
-                ${instrumentSerif.className}
-                text-4xl
-                sm:text-5xl
-                md:text-6xl
-                font-normal
-                mb-3
-                leading-tight
-                text-gray-900
-                dark:text-white
-              `}
-            >
-              Hi, I&apos;m{" "}
-
-              <span className="inline-block relative overflow-hidden align-bottom">
-
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={alternatingNames[nameIndex]}
-                    initial={{
-                      y: 26,
-                      opacity: 0,
-                      filter: "blur(2px)",
-                    }}
-                    animate={{
-                      y: 0,
-                      opacity: 1,
-                      filter: "blur(0px)",
-                    }}
-                    exit={{
-                      y: -26,
-                      opacity: 0,
-                      filter: "blur(2px)",
-                    }}
-                    transition={{
-                      duration: 0.35,
-                      ease: "easeOut",
-                    }}
-                    className="inline-block text-gray-900 dark:text-white"
-                  >
-                    {alternatingNames[nameIndex]}
-                  </motion.span>
-                </AnimatePresence>
-
-              </span>{" "}
-
-              Gajurel
+            <h1 className="font-handwriting text-[clamp(1.35rem,6vw,1.8rem)] md:text-[38px] font-normal mb-1.5 sm:mb-2.5 leading-[1.15] tracking-tight text-gray-900 dark:text-white">
+              Nux Gajurel
             </h1>
 
-            <p className="text-sm font-semibold mb-4 text-gray-500 dark:text-gray-400">
-              Web developer &amp; Student
+            <p className="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400">
+              Developer &amp;{" "}
+              <mark className="bg-[#fff19c] px-0.5 text-inherit dark:bg-yellow-300/30">
+                Student
+              </mark>
             </p>
 
-            <p className="text-sm sm:text-base leading-relaxed text-gray-600 dark:text-gray-300 max-w-2xl">
-              I&apos;m a passionate full-stack developer from Biratchowk, Nepal
-              turning ideas into creative digital experiences. I love
-              building cool projects, exploring new technologies,
-              solving real-world problems, and pushing myself to learn
-              something new every day.
+            <p className="mt-2.5 sm:mt-3.5 text-[12px] sm:text-sm leading-[1.5] text-gray-600 dark:text-gray-300">
+              I&apos;m Nux Gajurel, a full-stack developer with a passion for
+              creating things on the internet. I love coding, videography,
+              motion graphics, listening to music, and playing guitar.
             </p>
 
           </div>
 
           {/* AVATAR */}
-          <div className="flex-shrink-0 w-32 sm:w-36 md:w-40 self-start">
-
-            <motion.div
-              className="
-                relative
-                w-32
-                h-32
-                sm:w-36
-                sm:h-36
-                md:w-40
-                md:h-40
-                rounded-full
-                overflow-hidden
-                shadow-sm
-              "
-              animate={{
-                y: [0, -8, 0, 8, 0],
-              }}
-              transition={{
-                duration: 8,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
+          <div className="justify-self-end self-center">
+            <div className="relative w-[96px] h-[120px] sm:w-[190px] sm:h-[220px] md:w-[210px] md:h-[240px]">
               <Image
-                src={Nux.avatarUrl}
-                alt={Nux.name}
+                src={Nux.illustrationUrl}
+                alt={`Chibi illustration of ${Nux.name}`}
                 fill
                 priority
-                className="object-cover"
+                sizes="(max-width: 639px) 96px, (max-width: 767px) 190px, 210px"
+                className="object-contain"
               />
-            </motion.div>
+            </div>
 
           </div>
 
@@ -186,7 +85,7 @@ export default function Home() {
             TRUSTED BY
         ================================================= */}
 
-        <section className="mt-4 sm:mt-6">
+        <section className="hidden">
 
           <h2 className="text-2xl font-black text-gray-900 dark:text-white mb-1">
             Trusted by
@@ -263,24 +162,13 @@ export default function Home() {
               HEADING
           ----------------------------------------------- */}
 
-          <div className="mb-4 sm:mb-6">
+          <div className="mb-5 sm:mb-6">
 
-            <h2
-              className={`
-                ${instrumentSerif.className}
-                text-3xl
-                sm:text-4xl
-                md:text-[30px]
-                font-normal
-                leading-tight
-                text-gray-900
-                dark:text-white
-              `}
-            >
+            <h2 className="text-base sm:text-lg font-semibold leading-tight tracking-tight text-gray-900 dark:text-white">
               Featured Projects
             </h2>
 
-            <p className="mt-1 text-sm sm:text-base text-gray-500 dark:text-gray-400">
+            <p className="mt-1 text-xs sm:text-sm text-gray-500 dark:text-gray-400">
               A few things I&apos;ve built recently.
             </p>
 
@@ -290,165 +178,44 @@ export default function Home() {
               PROJECT LIST
           ----------------------------------------------- */}
 
-          <div
-            className="
-              divide-y
-              divide-dashed
-              divide-gray-200
-              dark:divide-gray-700/60
-            "
-          >
+          <div className="divide-y divide-gray-200 dark:divide-gray-800">
 
             {visibleProjects.map((project) => {
-
-              /* Optional project properties */
-              const projectDetails = project as typeof project & {
-                image?: string;
-                category?: string;
-                url?: string;
-              };
-
-              const projectCategory =
-                projectDetails.category ||
-                "Web Development Project";
-
-              const projectUrl =
-                projectDetails.url || "";
-
               return (
                 <Link
-                  key={project.name}
+                  key={project.slug}
                   href={`/projects/${project.slug}`}
-                  className="
-                    group
-                    block
-                    py-4
-                    sm:py-5
-                    first:pt-0
-                    last:pb-0
-                  "
+                  className="group grid grid-cols-[minmax(0,1fr)_96px] sm:grid-cols-[minmax(0,1fr)_128px] md:grid-cols-[minmax(0,1fr)_144px] items-center gap-3 sm:gap-5 py-3.5 sm:py-4 first:pt-0 last:pb-0"
                 >
-
-                  {/* =====================================
-                      PROJECT ROW
-                  ===================================== */}
-
-                  <div className="w-full">
-
-                    {/* PROJECT NAME */}
-                    <h3
-                      className={`
-                          ${instrumentSerif.className}
-                          text-base
-                          sm:text-[18px]
-                          md:text-[20px]
-                          font-normal
-                          leading-tight
-                          text-gray-900
-                          dark:text-white
-                          transition-transform
-                          duration-300
-                          group-hover:translate-x-0.5
-                        `}
-                    >
+                  <div className="min-w-0">
+                    <p className="mb-1.5 text-xs font-medium tracking-wide text-gray-400 dark:text-gray-500">
+                      Selected work <span aria-hidden="true">·</span> {project.date.replace(".", "")}
+                    </p>
+                    <h3 className="text-sm sm:text-base font-medium leading-tight text-gray-900 dark:text-white transition-colors group-hover:text-gray-600 dark:group-hover:text-gray-300">
                       {project.name}
                     </h3>
-
-                    {/* CATEGORY */}
-                    <p
-                      className="
-                          mt-1.5
-                          text-xs
-                          sm:text-sm
-                          font-medium
-                          text-gray-500
-                          dark:text-gray-400
-                        "
-                    >
-                      {projectCategory}
-                    </p>
-
-                    {/* DESCRIPTION */}
-                    <p
-                      className="
-                          mt-1.5
-                          max-w-2xl
-                          text-xs
-                          sm:text-sm
-                          leading-relaxed
-                          text-gray-500
-                          dark:text-gray-400
-                          line-clamp-2
-                        "
-                    >
+                    <p className="mt-1 max-w-md text-xs leading-relaxed text-gray-500 dark:text-gray-400 line-clamp-2">
                       {project.description}
                     </p>
-
-                    {/* WEBSITE */}
-                    <div className="mt-3 flex items-center gap-2">
-
-                      {/* PROJECT ICON */}
-                      <div
-                        className="
-                            relative
-                            w-5
-                            h-5
-                            rounded-full
-                            overflow-hidden
-                            flex-shrink-0
-                            border
-                            border-gray-200
-                            dark:border-gray-700
-                            bg-gray-50
-                            dark:bg-gray-800
-                          "
-                      >
-                        <Image
-                          src={project.icon}
-                          alt=""
-                          fill
-                          sizes="20px"
-                          className="object-cover"
-                        />
-                      </div>
-
-                      {/* WEBSITE */}
-                      <span
-                        className="
-                            text-sm
-                            text-gray-500
-                            dark:text-gray-400
-                            group-hover:text-gray-900
-                            dark:group-hover:text-gray-200
-                            transition-colors
-                            truncate
-                          "
-                      >
-                        {projectUrl
-                          ? projectUrl
-                            .replace(/^https?:\/\//, "")
-                            .replace(/\/$/, "")
-                          : "View project"}
+                    <span className="mt-1.5 inline-flex max-w-full items-center gap-1 text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 transition-colors group-hover:text-gray-900 dark:group-hover:text-white">
+                      <span className="truncate">
+                        {project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                       </span>
-
-                      {/* ARROW */}
-                      <span
-                        className="
-                            text-sm
-                            text-gray-400
-                            dark:text-gray-500
-                            transition-transform
-                            duration-300
-                            group-hover:translate-x-1
-                          "
-                      >
+                      <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
                         ↗
                       </span>
-
-                    </div>
-
+                    </span>
                   </div>
 
+                  <div className="relative w-full aspect-[16/10] shrink-0 overflow-hidden">
+                    <Image
+                      src={project.preview}
+                      alt={`${project.name} preview`}
+                      fill
+                      sizes="(max-width: 639px) 96px, (max-width: 767px) 128px, 144px"
+                      className="object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    />
+                  </div>
                 </Link>
               );
             })}
