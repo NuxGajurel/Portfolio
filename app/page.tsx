@@ -79,6 +79,15 @@ export default function Home() {
         ================================================= */}
 
         <section className="mt-5 sm:mt-7" aria-label="Highlights">
+          <h2
+            className="mx-auto mb-2 w-full max-w-[760px] text-base font-semibold tracking-tight text-gray-900 dark:text-white sm:text-lg"
+          >
+            A LITTLE ABOUT ME
+          </h2>
+          <p className="mx-auto mb-5 w-full max-w-[760px] text-xs leading-relaxed text-gray-600 dark:text-gray-300">
+            A glimpse into my journey, the things I&apos;m learning, the ideas
+            I&apos;m exploring, and everything that makes me who I am.
+          </p>
           <div className="mx-auto grid w-full max-w-[760px] grid-cols-2 gap-2.5 md:grid-cols-3 md:grid-rows-2 md:gap-3">
             {/* Top-left intro card */}
             <Link
@@ -99,7 +108,7 @@ export default function Home() {
             {/* Top-center orange card */}
             <Link
               href="/blogs"
-              className="group col-start-2 row-start-1 flex h-[145px] flex-col justify-between rounded-[18px] border border-[#e94f20]/35 bg-[#f25524] p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] md:h-[190px] md:p-5"
+              className="group col-start-2 row-start-1 flex h-[145px] flex-col justify-between rounded-[18px] border border-[#D98268]/35 bg-[#D98268] p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] md:h-[190px] md:p-5"
             >
               <p className="text-[12px] font-semibold leading-[1.32] text-[#3d1c0c] md:text-[15px]">
                 A little space on the internet to document my journey, share what I think, write about what I experience, and explore the things that inspire me.
@@ -125,7 +134,7 @@ export default function Home() {
             {/* Bottom-left green card */}
             <Link
               href="/projects"
-              className="group relative col-start-2 row-start-2 h-[145px] overflow-hidden rounded-[18px] border border-[#77a94c]/20 bg-[#84bd52] p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] md:col-start-1 md:h-[190px]"
+              className="group relative col-start-2 row-start-2 h-[145px] overflow-hidden rounded-[18px] border border-[#91B77B]/20 bg-[#91B77B] p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] md:col-start-1 md:h-[190px]"
             >
               <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#203519]/70">Selected work</p>
               <h3 className="mt-3 max-w-[160px] text-lg font-semibold leading-tight text-[#203519] md:text-[21px]">
@@ -138,7 +147,7 @@ export default function Home() {
 
             {/* Bottom-center yellow card */}
             <div
-              className="relative col-span-2 row-start-3 flex min-h-[130px] items-center overflow-hidden rounded-[18px] border border-[#e7c85d]/30 bg-[#f6c94e] p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] md:col-span-1 md:col-start-2 md:row-start-2 md:min-h-0 md:h-[190px] md:p-5"
+              className="relative col-span-2 row-start-3 flex min-h-[130px] items-center overflow-hidden rounded-[18px] border border-[#E8D29B]/30 bg-[#E8D29B] p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] md:col-span-1 md:col-start-2 md:row-start-2 md:min-h-0 md:h-[190px] md:p-5"
             >
               <div className="absolute inset-y-0 right-0 w-[38%] md:w-[30%]">
                 <Image
@@ -149,7 +158,7 @@ export default function Home() {
                   className="object-cover object-center"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-r from-[#f6c94e] via-[#f6c94e]/90 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#E8D29B] via-[#E8D29B]/90 to-transparent" />
               <div className="relative z-10 max-w-[65%] md:max-w-[70%]">
                 <h3 className="mb-2 text-sm font-semibold tracking-tight text-[#392b10] md:text-base">
                   Trusted by
