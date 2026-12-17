@@ -124,35 +124,30 @@ export default function ProjectsPage() {
 
       {/* Selected Projects */}
       {filtered.length > 0 ? (
-        <div className="divide-y divide-gray-200/80 dark:divide-zinc-800">
+        <div className="grid grid-cols-1 gap-x-8 md:grid-cols-2">
           {filtered.map((project) => (
             <Link
               key={project.slug}
               href={`/projects/${project.slug}`}
-              className="group grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-x-3 py-4 transition-colors hover:bg-gray-50/70 sm:grid-cols-[56px_minmax(0,1fr)_120px] sm:gap-x-5 sm:py-5 dark:hover:bg-zinc-900/40 first:pt-1"
+              className="group block border-b border-gray-200/80 py-5 dark:border-zinc-800 sm:py-6"
             >
-              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-gray-100 sm:h-14 sm:w-14 dark:bg-zinc-800">
+              <div className="relative mb-4 aspect-[16/9] w-full overflow-hidden rounded-[4px] bg-gray-100 dark:bg-zinc-800">
                 <Image
-                  src={project.icon}
-                  alt=""
+                  src={project.preview}
+                  alt={`${project.name} preview`}
                   fill
-                  sizes="(max-width: 639px) 48px, 56px"
-                  className="object-cover"
+                  sizes="(max-width: 767px) 100vw, 50vw"
+                  className="object-cover object-center"
                 />
               </div>
-
-              <div className="min-w-0">
-                <h2 className="truncate text-sm font-medium leading-tight text-gray-900 transition-colors group-hover:text-gray-600 dark:text-white dark:group-hover:text-zinc-300 sm:text-base">
+              <div>
+                <h2 className="text-base font-medium leading-tight text-gray-900 transition-colors group-hover:text-gray-600 dark:text-white dark:group-hover:text-zinc-300">
                   {project.name}
                 </h2>
-                <p className="mt-1 line-clamp-1 text-xs leading-relaxed text-gray-500 dark:text-zinc-400 sm:text-sm">
+                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-gray-600 dark:text-zinc-400">
                   {project.description}
                 </p>
               </div>
-
-              <span className="whitespace-nowrap text-right text-xs tabular-nums text-gray-400 dark:text-zinc-500 sm:text-sm">
-                {project.date.replace(".", "")}
-              </span>
             </Link>
           ))}
         </div>
