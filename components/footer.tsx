@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { useTheme } from "next-themes";
 import { IoSunny, IoMoon } from "react-icons/io5";
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
@@ -77,16 +76,6 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="mt-6">
-        <Image
-          src="/down.png"
-          alt="Pixel art landscape of Nepal with mountains, a stupa, a temple, and a kite"
-          width={2176}
-          height={722}
-          sizes="(max-width: 1200px) 100vw, 1200px"
-          className="h-auto w-full"
-        />
-      </div>
     </footer>
   );
 };
