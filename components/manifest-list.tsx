@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 type ManifestPhoto = {
@@ -40,7 +41,8 @@ const manifestItems: ManifestItem[] = [
   {
     id: "buy-monitor",
     title: "Buy a Monitor",
-    done: false,
+    done: true,
+    detail: "Completed · October 5, 2026 · with my own Earnings",
     photos: [],
   },
   {
@@ -76,11 +78,34 @@ const ongoingBucketItems: ManifestItem[] = [
     detail: "Completed on Apr 2026",
     photos: [
       {
+        src: "/Japanprojecct.jpg",
+        alt: "Japan project website on a laptop",
+        caption: "Japan project",
+      },
+      {
         src: "/avyanta-intern.jpg",
         alt: "Developer workspace at Avyanta Tech",
         caption: "Intern days at Avyanta Tech",
       },
     ],
+  },
+  {
+    id: "learn-graphic-design-typography",
+    title: "Learn Graphic Design & Typography",
+    done: false,
+    photos: [],
+  },
+  {
+    id: "explore-videography",
+    title: "Explore Videography",
+    done: false,
+    photos: [],
+  },
+  {
+    id: "understand-cameras-photography",
+    title: "Understand Cameras & Photography",
+    done: false,
+    photos: [],
   },
 ];
 
@@ -93,12 +118,40 @@ type SelectedPhoto = {
 
 export default function ManifestList() {
   const [selectedPhoto, setSelectedPhoto] = useState<SelectedPhoto | null>(null);
+  const [slideDirection, setSlideDirection] = useState(1);
 
   useEffect(() => {
     if (!selectedPhoto) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setSelectedPhoto(null);
+      const item = selectedPhoto
+        ? allManifestItems.find((entry) => entry.id === selectedPhoto.itemId)
+        : undefined;
+      if (event.key === "ArrowLeft" && item && item.photos.length > 1) {
+        setSlideDirection(-1);
+        setSelectedPhoto((current) =>
+          current
+            ? {
+                ...current,
+                photoIndex:
+                  (current.photoIndex - 1 + item.photos.length) %
+                  item.photos.length,
+              }
+            : current,
+        );
+      }
+      if (event.key === "ArrowRight" && item && item.photos.length > 1) {
+        setSlideDirection(1);
+        setSelectedPhoto((current) =>
+          current
+            ? {
+                ...current,
+                photoIndex: (current.photoIndex + 1) % item.photos.length,
+              }
+            : current,
+        );
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -110,6 +163,18 @@ export default function ManifestList() {
     : undefined;
   const currentPhoto = selectedItem?.photos[selectedPhoto?.photoIndex ?? -1];
 
+  const navigatePhoto = (offset: number) => {
+    if (!selectedPhoto || !selectedItem || selectedItem.photos.length < 2) return;
+
+    setSlideDirection(offset);
+    setSelectedPhoto({
+      ...selectedPhoto,
+      photoIndex:
+        (selectedPhoto.photoIndex + offset + selectedItem.photos.length) %
+        selectedItem.photos.length,
+    });
+  };
+
   return (
     <main className="min-h-screen py-8 sm:py-10">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
@@ -117,6 +182,9 @@ export default function ManifestList() {
           <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white sm:text-3xl">
             Manifest List
           </h1>
+          <p className="mt-2 text-sm text-gray-500 dark:text-zinc-400">
+            A collection of things I love, things I wish for, and things I&apos;m working towards.
+          </p>
         </header>
 
         {manifestItems.length > 0 ? (
@@ -133,18 +201,26 @@ export default function ManifestList() {
                   aria-label={`${item.title}: ${item.done ? "done" : "not done"}`}
                   className="h-4 w-4 shrink-0 accent-gray-900 disabled:opacity-100 dark:accent-white"
                 />
-                <span className="min-w-0 flex-1 text-sm leading-6 text-gray-900 dark:text-zinc-100">
-                  {item.title}
-                </span>
+                <div className="min-w-0 flex-1">
+                  <span className="block text-sm leading-6 text-gray-900 dark:text-zinc-100">
+                    {item.title}
+                  </span>
+                  {item.detail && (
+                    <span className="mt-0.5 block text-xs text-gray-500 dark:text-zinc-400">
+                      {item.detail}
+                    </span>
+                  )}
+                </div>
 
                 <div className="flex shrink-0 items-center -space-x-3">
                   {item.photos.slice(0, 3).map((photo, index) => (
                     <button
                       key={`${item.id}-${photo.src}`}
                       type="button"
-                      onClick={() =>
-                        setSelectedPhoto({ itemId: item.id, photoIndex: index })
-                      }
+                      onClick={() => {
+                        setSlideDirection(1);
+                        setSelectedPhoto({ itemId: item.id, photoIndex: index });
+                      }}
                       aria-label={`View ${photo.caption || photo.alt}`}
                       className="relative h-11 w-11 overflow-hidden rounded-lg border-2 border-white bg-gray-100 shadow-sm transition-transform hover:-translate-y-1 dark:border-zinc-950 dark:bg-zinc-800"
                       style={{ zIndex: 3 - index }}
@@ -161,9 +237,10 @@ export default function ManifestList() {
                   {item.photos.length > 3 && (
                     <button
                       type="button"
-                      onClick={() =>
-                        setSelectedPhoto({ itemId: item.id, photoIndex: 0 })
-                      }
+                      onClick={() => {
+                        setSlideDirection(1);
+                        setSelectedPhoto({ itemId: item.id, photoIndex: 0 });
+                      }}
                       aria-label={`View all ${item.photos.length} photos`}
                       className="relative grid h-11 w-11 place-items-center rounded-lg border-2 border-white bg-gray-100 text-xs font-medium text-gray-600 shadow-sm dark:border-zinc-950 dark:bg-zinc-800 dark:text-zinc-300"
                     >
@@ -180,6 +257,9 @@ export default function ManifestList() {
           <h2 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
             My ongoing bucket List
           </h2>
+          <p className="mt-2 text-sm text-gray-500 dark:text-zinc-400">
+            A reminder of all the things I want to try, learn, and accomplish in life.
+          </p>
           <ul className="mt-4 border-t border-gray-200 dark:border-zinc-800">
             {ongoingBucketItems.map((item) => (
               <li
@@ -208,9 +288,10 @@ export default function ManifestList() {
                     <button
                       key={`${item.id}-${photo.src}`}
                       type="button"
-                      onClick={() =>
-                        setSelectedPhoto({ itemId: item.id, photoIndex: index })
-                      }
+                      onClick={() => {
+                        setSlideDirection(1);
+                        setSelectedPhoto({ itemId: item.id, photoIndex: index });
+                      }}
                       aria-label={`View ${photo.caption || photo.alt}`}
                       className="relative h-11 w-11 overflow-hidden rounded-lg border-2 border-white bg-gray-100 shadow-sm transition-transform hover:-translate-y-1 dark:border-zinc-950 dark:bg-zinc-800"
                       style={{ zIndex: 3 - index }}
@@ -231,49 +312,92 @@ export default function ManifestList() {
         </section>
       </div>
 
-      {selectedItem && currentPhoto && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Photo for ${selectedItem.title}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
-          onClick={() => setSelectedPhoto(null)}
-        >
-          <button
-            type="button"
+      <AnimatePresence>
+        {selectedItem && currentPhoto && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Photo for ${selectedItem.title}`}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
             onClick={() => setSelectedPhoto(null)}
-            aria-label="Close photo viewer"
-            className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full text-2xl text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
           >
-            ×
-          </button>
+            <button
+              type="button"
+              onClick={() => setSelectedPhoto(null)}
+              aria-label="Close photo viewer"
+              className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full text-2xl text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              ×
+            </button>
 
-          <div
-            className="flex w-full max-w-xl flex-col items-center"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <Image
-              src={currentPhoto.src}
-              alt={currentPhoto.alt}
-              width={1200}
-              height={1600}
-              className="max-h-[68vh] w-auto max-w-full rounded-md object-contain"
-            />
-            <p className="mt-4 text-center text-sm text-gray-200 sm:text-base">
-              {currentPhoto.caption || selectedItem.title}
-            </p>
+            <div
+              className="flex w-full max-w-xl flex-col items-center overflow-hidden"
+              onClick={(event) => event.stopPropagation()}
+            >
+              {selectedItem.photos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => navigatePhoto(-1)}
+                    aria-label="Previous photo"
+                    className="absolute left-4 top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-3xl text-white transition-colors hover:bg-black/70 sm:left-8"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigatePhoto(1)}
+                    aria-label="Next photo"
+                    className="absolute right-4 top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-3xl text-white transition-colors hover:bg-black/70 sm:right-8"
+                  >
+                    ›
+                  </button>
+                </>
+              )}
+              <motion.div
+                key={currentPhoto.src}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.12}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x < -60) navigatePhoto(1);
+                  if (info.offset.x > 60) navigatePhoto(-1);
+                }}
+                initial={{ x: slideDirection * 120, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: slideDirection * -120, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 220, damping: 24 }}
+              >
+                <Image
+                  src={currentPhoto.src}
+                  alt={currentPhoto.alt}
+                  width={1200}
+                  height={1600}
+                  className="max-h-[68vh] w-auto max-w-full rounded-md object-contain"
+                />
+              </motion.div>
+              <p className="mt-4 text-center text-sm text-gray-200 sm:text-base">
+                {currentPhoto.caption || selectedItem.title}
+              </p>
             {selectedItem.photos.length > 1 && (
               <div className="mt-5 flex max-w-full gap-2 overflow-x-auto pb-2">
                 {selectedItem.photos.map((photo, index) => (
                   <button
                     key={`${selectedItem.id}-${photo.src}`}
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
+                      setSlideDirection(
+                        index > (selectedPhoto?.photoIndex ?? 0) ? 1 : -1,
+                      );
                       setSelectedPhoto({
                         itemId: selectedItem.id,
                         photoIndex: index,
-                      })
-                    }
+                      });
+                    }}
                     aria-label={`View ${photo.caption || photo.alt}`}
                     aria-current={index === selectedPhoto?.photoIndex}
                     className={`relative h-12 w-12 shrink-0 overflow-hidden rounded-md border-2 ${
@@ -293,9 +417,10 @@ export default function ManifestList() {
                 ))}
               </div>
             )}
-          </div>
-        </div>
-      )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }
