@@ -5,9 +5,9 @@ export default function BlogsPage() {
   return (
     <section className="font-sans min-h-[70vh] py-10 sm:py-14 antialiased">
       <div className="pb-4 border-b border-gray-200/80 dark:border-zinc-800">
-        <h1 className="font-sans text-sm sm:text-[15px] font-semibold text-gray-900 dark:text-white tracking-normal">
+        <h2 className="font-sans text-sm sm:text-[15px] font-semibold text-gray-900 dark:text-white tracking-normal">
           All Blogs
-        </h1>
+        </h2>
       </div>
 
       <div className="divide-y divide-gray-200/80 dark:divide-zinc-800 border-b border-gray-200/80 dark:border-zinc-800">

@@ -56,6 +56,12 @@ const images: PhotoItem[] = [
     slot: "row3",
     position: "object-[center_68%]",
   },
+  {
+    src: "/1000001418[1].jpg",
+    title: "A Quick Snap",
+    slot: "square",
+    position: "object-[center_25%]",
+  },
 ];
 
 const slotClasses: Record<PhotoSlot, string> = {

@@ -1,11 +1,25 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { IoCloseOutline } from "react-icons/io5";
 import { SiDailydotdev } from "react-icons/si";
 
-const page = () => {
+const Page = () => {
+  const [isPhotoOpen, setIsPhotoOpen] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsPhotoOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   const links = [
     {
       name: "GitHub",
@@ -38,31 +52,40 @@ const page = () => {
     {
       name: "Avyanta Tech",
       role: "Full Stack Developer",
-      period: "Apr 2026 - Present",
-      logoUrl: "/avyanta.png",
-      url: "https://avyantatech.com/np",
+      period: "Apr 2026 – Present",
+      description:
+        "Building web applications and digital solutions as part of the Avyanta Tech team.",
+      href: "https://avyantatech.com/np",
+      logo: "/avyanta.png",
     },
     {
       name: "Freelancer",
-      role: "Freelancing Web Developer",
-      period: "Jan 2026 - Present",
-      logoUrl: "/work.webp",
+      role: "Freelance Web Developer",
+      period: "Jan 2026 – Present",
+      description: "Creating websites and digital solutions for client needs.",
+      href: "/projects",
+      logo: "/work.webp",
     },
   ];
 
   return (
     <main className="py-6 sm:py-8 antialiased">
       <section>
-        <div className="relative aspect-[3/2] max-h-64 w-full overflow-hidden rounded-2xl sm:aspect-[2.4/1]">
+        <button
+          type="button"
+          onClick={() => setIsPhotoOpen(true)}
+          aria-label="View photo full screen"
+          className="relative block aspect-[2.4/1] w-full max-w-[640px] cursor-zoom-in overflow-hidden rounded-md bg-gray-100 dark:bg-zinc-900"
+        >
           <Image
-            src="/FB_IMG_1737776432746.jpg"
-            alt="Nawaraj Gajurel outdoors as a child"
+            src="/957978874_2988265384869450_4914520592785525995_n.jpg"
+            alt="Nux Gajurel looking over the city"
             fill
             priority
-            sizes="(max-width: 768px) 100vw, 768px"
-            className="object-cover object-[50%_40%]"
+            sizes="(max-width: 639px) 100vw, 640px"
+            className="object-cover object-[50%_65%]"
           />
-        </div>
+        </button>
 
         <div className="mt-6">
           <h1 className="text-xl font-medium tracking-tight text-gray-900 dark:text-white">
@@ -102,81 +125,142 @@ const page = () => {
       </section>
 
       <section className="mt-8 pt-5">
-        <h2 className="mb-3 text-lg font-medium tracking-tight text-gray-900 dark:text-white">
-          Work
+        <h2 className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-gray-500 dark:text-zinc-400">
+          Experience
         </h2>
-        <div className="space-y-3">
+        <div className="divide-y divide-gray-200 dark:divide-zinc-800">
           {work.map((item) => {
-            const rowContent = (
-              <div className="group flex items-center justify-between gap-4 py-1">
-                <div className="flex min-w-0 items-center gap-3">
-                  <div className="relative h-9 w-9 flex-shrink-0 overflow-hidden rounded-full border border-gray-200/80 bg-white p-0.5 transition-transform duration-300 group-hover:scale-105 dark:border-gray-800 dark:bg-black">
+            return (
+              <details key={item.name} className="group py-4 first:pt-0">
+                <summary className="grid cursor-pointer list-none grid-cols-[40px_minmax(0,1fr)_32px] items-center gap-3 [&::-webkit-details-marker]:hidden sm:grid-cols-[40px_minmax(0,1fr)_auto_32px] sm:gap-4">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-zinc-700 dark:bg-zinc-900"
+                  >
                     <Image
-                      src={item.logoUrl}
-                      alt={item.name}
-                      fill
-                      className="rounded-full object-cover"
+                      src={item.logo}
+                      alt=""
+                      width={40}
+                      height={40}
+                      className="h-full w-full object-contain p-1"
                     />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="truncate text-sm font-medium text-gray-900 dark:text-white">
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-medium text-gray-900 dark:text-white">
                       {item.name}
-                    </h3>
-                    <p className="truncate text-xs text-gray-500 dark:text-gray-400">
+                    </span>
+                    <span className="mt-0.5 block text-sm text-gray-600 dark:text-gray-300">
                       {item.role}
-                    </p>
-                  </div>
+                    </span>
+                    <span className="mt-0.5 block text-xs text-gray-500 dark:text-gray-400 sm:hidden">
+                      {item.period}
+                    </span>
+                  </span>
+                  <span className="hidden shrink-0 text-sm text-gray-500 dark:text-gray-400 sm:block">
+                    {item.period}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="relative col-start-3 row-start-1 flex h-8 w-8 items-center justify-center text-gray-500 dark:text-gray-400 sm:col-start-4"
+                  >
+                    <span className="absolute h-px w-4 bg-current" />
+                    <span className="absolute h-4 w-px bg-current transition-transform group-open:scale-y-0" />
+                  </span>
+                </summary>
+                <div className="ml-[52px] mt-4 border-t border-gray-100 pt-4 dark:border-zinc-800">
+                  <p className="text-[15px] leading-7 text-gray-600 dark:text-gray-300">
+                    {item.description}
+                  </p>
+                  <Link
+                    href={item.href}
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      item.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    className="mt-3 inline-flex text-sm text-gray-700 underline decoration-gray-300 underline-offset-4 transition-colors hover:text-gray-950 dark:text-gray-300 dark:decoration-zinc-600 dark:hover:text-white"
+                  >
+                    {item.name === "Avyanta Tech"
+                      ? "Visit Avyanta Tech"
+                      : "See freelance projects"}
+                    <span className="ml-1" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
                 </div>
-
-                <span className="flex-shrink-0 whitespace-nowrap rounded-full bg-gray-100/80 px-2.5 py-1 text-xs font-normal text-gray-500 dark:bg-gray-800/60 dark:text-gray-400">
-                  {item.period}
-                </span>
-              </div>
-            );
-
-            return item.url ? (
-              <a
-                key={item.name}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block"
-              >
-                {rowContent}
-              </a>
-            ) : (
-              <div key={item.name}>{rowContent}</div>
+              </details>
             );
           })}
         </div>
       </section>
 
       <section className="mt-8 pt-5">
-        <h2 className="mb-3 text-lg font-medium tracking-tight text-gray-900 dark:text-white">
+        <h2 className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-gray-500 dark:text-zinc-400">
           Education
         </h2>
-        <div className="flex items-center justify-between gap-4 py-1">
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="relative h-9 w-9 flex-shrink-0 overflow-hidden rounded-full border border-gray-200/80 bg-white p-0.5 dark:border-gray-800 dark:bg-black">
-              <Image
-                src="/school.png"
-                alt="The Rising English Boarding School"
-                fill
-                className="rounded-full object-cover"
-              />
-            </div>
-            <div className="min-w-0">
-              <h3 className="truncate text-sm font-medium text-gray-900 dark:text-white">
-                The Rising English Boarding School
-              </h3>
-              <p className="truncate text-xs text-gray-500 dark:text-gray-400">
-                Secondary Education (SEE Batch 2082)
+        <div className="divide-y divide-gray-200 dark:divide-zinc-800">
+          <details className="group py-5 first:pt-0">
+            <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_32px] items-center gap-3 [&::-webkit-details-marker]:hidden sm:grid-cols-[minmax(0,1fr)_auto_32px] sm:gap-4">
+              <span className="min-w-0">
+                <span className="block font-medium text-gray-900 dark:text-white">
+                  Bright Future Secondary School
+                </span>
+                <span className="mt-0.5 block text-sm text-gray-600 dark:text-gray-300">
+                  +2, Computer Science
+                </span>
+                <span className="mt-0.5 block text-xs text-gray-500 dark:text-gray-400 sm:hidden">
+                  Present
+                </span>
+              </span>
+              <span className="hidden shrink-0 text-sm text-gray-500 dark:text-gray-400 sm:block">
+                Present
+              </span>
+              <span
+                aria-hidden="true"
+                className="relative col-start-2 row-start-1 flex h-8 w-8 items-center justify-center text-gray-500 dark:text-gray-400 sm:col-start-3"
+              >
+                <span className="absolute h-px w-4 bg-current" />
+                <span className="absolute h-4 w-px bg-current transition-transform group-open:scale-y-0" />
+              </span>
+            </summary>
+            <div className="mt-4 border-t border-gray-100 pt-4 dark:border-zinc-800">
+              <p className="text-[15px] leading-7 text-gray-600 dark:text-gray-300">
+                Currently studying +2 at Bright Future Secondary School.
               </p>
             </div>
-          </div>
-          <span className="flex-shrink-0 whitespace-nowrap rounded-full bg-gray-100/80 px-2.5 py-1 text-xs font-normal text-gray-500 dark:bg-gray-800/60 dark:text-gray-400">
-            2013 - 2026
-          </span>
+          </details>
+          <details className="group py-5">
+            <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_32px] items-center gap-3 [&::-webkit-details-marker]:hidden sm:grid-cols-[minmax(0,1fr)_auto_32px] sm:gap-4">
+              <span className="min-w-0">
+                <span className="block font-medium text-gray-900 dark:text-white">
+                  The Rising English Boarding School
+                </span>
+                <span className="mt-0.5 block text-sm text-gray-600 dark:text-gray-300">
+                  Secondary Education (SEE Batch 2082)
+                </span>
+                <span className="mt-0.5 block text-xs text-gray-500 dark:text-gray-400 sm:hidden">
+                  2013 – 2026
+                </span>
+              </span>
+              <span className="hidden shrink-0 text-sm text-gray-500 dark:text-gray-400 sm:block">
+                2013 – 2026
+              </span>
+              <span
+                aria-hidden="true"
+                className="relative col-start-2 row-start-1 flex h-8 w-8 items-center justify-center text-gray-500 dark:text-gray-400 sm:col-start-3"
+              >
+                <span className="absolute h-px w-4 bg-current" />
+                <span className="absolute h-4 w-px bg-current transition-transform group-open:scale-y-0" />
+              </span>
+            </summary>
+            <div className="mt-4 border-t border-gray-100 pt-4 dark:border-zinc-800">
+              <p className="text-[15px] leading-7 text-gray-600 dark:text-gray-300">
+                Studied at The Rising English Boarding School through SEE Batch
+                2082.
+              </p>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -192,8 +276,50 @@ const page = () => {
         </a>
         .
       </p>
+
+      <AnimatePresence>
+        {isPhotoOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md md:p-10"
+            onClick={() => setIsPhotoOpen(false)}
+          >
+            <motion.button
+              type="button"
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0 }}
+              onClick={() => setIsPhotoOpen(false)}
+              aria-label="Close photo"
+              className="absolute right-6 top-6 z-[60] cursor-pointer rounded-full p-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <IoCloseOutline size={32} />
+            </motion.button>
+
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0, y: 16 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.94, opacity: 0, y: 16 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="flex h-full w-full items-center justify-center"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <Image
+                src="/957978874_2988265384869450_4914520592785525995_n.jpg"
+                alt="Nux Gajurel looking over the city"
+                width={1600}
+                height={1200}
+                className="max-h-[90vh] max-w-full rounded-xl object-contain shadow-2xl"
+                priority
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 };
 
-export default page;
+export default Page;

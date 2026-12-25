@@ -1,16 +1,11 @@
 "use client";
 
 import React from "react";
-import { useTheme } from "next-themes";
-import { IoSunny, IoMoon } from "react-icons/io5";
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { SiDailydotdev } from "react-icons/si";
 
 const Footer = () => {
   const [time, setTime] = React.useState("");
-  const [mounted, setMounted] = React.useState(false);
-  const { setTheme, resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
 
   React.useEffect(() => {
     setTime(
@@ -20,7 +15,6 @@ const Footer = () => {
         timeZone: "Asia/Kathmandu",
       }).format(new Date())
     );
-    setMounted(true);
   }, []);
 
   const socials = [
@@ -63,16 +57,6 @@ const Footer = () => {
               {social.icon}
             </a>
           ))}
-          {mounted && (
-            <button
-              type="button"
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-              aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-              className="text-base transition-colors hover:text-gray-900 dark:hover:text-white"
-            >
-              {isDark ? <IoSunny /> : <IoMoon />}
-            </button>
-          )}
         </div>
       </div>
 

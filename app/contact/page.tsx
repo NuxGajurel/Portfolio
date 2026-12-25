@@ -2,17 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { AiOutlineGithub } from "react-icons/ai";
-import { FaLinkedin, FaInstagram } from "react-icons/fa";
-import { MdOutlineMail } from "react-icons/md";
 import { sendEmail } from "../actions/send-email";
-
-const socialLinks = [
-  { icon: AiOutlineGithub, href: "https://github.com/NuxGajurel", label: "GitHub" },
-  { icon: FaLinkedin, href: "https://www.linkedin.com/in/nux-gajurel-355962348/", label: "LinkedIn" },
-  { icon: FaInstagram, href: "https://www.instagram.com/nuxgajurel/", label: "Instagram" },
-  { icon: MdOutlineMail, href: "mailto:nuxgajurel46@gmail.com", label: "Email" },
-];
 
 const Page = () => {
   const [isPending, setIsPending] = useState(false);
@@ -74,9 +64,9 @@ const Page = () => {
   };
 
   return (
-    <main className="min-h-screen py-16 px-4 transition-colors duration-500">
+    <main className="min-h-screen py-8 px-4 transition-colors duration-500">
       <motion.div
-        className="max-w-2xl mx-auto space-y-12"
+        className="max-w-2xl mx-auto space-y-8"
         initial="hidden"
         animate="visible"
         variants={containerVariants}
@@ -96,34 +86,13 @@ const Page = () => {
           </p>
         </motion.section>
 
-        {/* Social Links */}
-        <motion.section variants={itemVariants} className="space-y-4">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Connect</h2>
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-3">
-            {socialLinks.map((link, index) => (
-              <motion.a
-                key={index}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white hover:border-gray-400 dark:hover:border-gray-600 bg-gray-50/50 dark:bg-gray-900/40 transition-all duration-200"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <link.icon size={20} className="text-gray-600 dark:text-gray-400 flex-shrink-0" />
-                <span className="text-sm font-medium">{link.label}</span>
-              </motion.a>
-            ))}
-          </div>
-        </motion.section>
-
         {/* Contact Form */}
-        <motion.section variants={itemVariants} className="space-y-8">
+        <motion.section variants={itemVariants} className="space-y-5">
           <div className="space-y-2">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Send me a message</h2>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
@@ -131,7 +100,7 @@ const Page = () => {
                   <input
                     name="name"
                     type="text"
-                    placeholder="Joan Doe"
+                    placeholder="Nux Gajurel"
                     required
                     className="w-full bg-gray-50 dark:bg-gray-900/50 rounded-xl border border-gray-200 dark:border-gray-800 px-4 py-3 focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white transition-all text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600"
                   />
@@ -142,7 +111,7 @@ const Page = () => {
                   <input
                     name="email"
                     type="email"
-                    placeholder="joan.doe@example.com"
+                    placeholder="hinux@gmail.com"
                     required
                     className="w-full bg-gray-50 dark:bg-gray-900/50 rounded-xl border border-gray-200 dark:border-gray-800 px-4 py-3 focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white transition-all text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600"
                   />
@@ -210,17 +179,14 @@ const Page = () => {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-end gap-4 pt-2">
+            <div className="pt-2">
               <motion.button
                 type="submit"
                 disabled={isPending}
-                className="rounded-full bg-gray-900 dark:bg-white text-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200 px-7 py-2.5 font-semibold text-sm border border-transparent transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                className="w-full rounded-md border border-[#0d0d0d] bg-gradient-to-b from-[#161616] to-[#111111] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:from-[#111111] hover:to-[#0a0a0a] disabled:cursor-not-allowed disabled:opacity-50"
                 whileTap={{ scale: 0.95 }}
               >
-                <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
-                  <path d="M22 5.5H9C7.9 5.5 7 6.4 7 7.5V16.5C7 17.61 7.9 18.5 9 18.5H22C23.11 18.5 24 17.61 24 16.5V7.5C24 6.4 23.11 5.5 22 5.5M22 16.5H9V9.17L15.5 12.5L22 9.17V16.5M15.5 10.81L9 7.5H22L15.5 10.81M5 16.5C5 16.67 5.03 16.83 5.05 17H1C.448 17 0 16.55 0 16S.448 15 1 15H5V16.5M3 7H5.05C5.03 7.17 5 7.33 5 7.5V9H3C2.45 9 2 8.55 2 8S2.45 7 3 7M1 12C1 11.45 1.45 11 2 11H5V13H2C1.45 13 1 12.55 1 12Z" />
-                </svg>
-                <span>{isPending ? "Sending..." : "Send"}</span>
+                <span>{isPending ? "Sending..." : "Send message"}</span>
               </motion.button>
             </div>
 
@@ -241,7 +207,7 @@ const Page = () => {
 
         {/* Calendly Booking Section */}
         <motion.section variants={itemVariants} className="space-y-4">
-          <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50/60 dark:bg-gray-900/40 p-8 text-center space-y-4">
+          <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50/60 dark:bg-gray-900/40 p-6 text-center space-y-4">
             <div className="space-y-1">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white" style={{ fontFamily: "Georgia, serif" }}>
                 Schedule a Call

@@ -40,7 +40,7 @@ export const SongQuote = () => {
       <div className="relative z-10 flex flex-col-reverse sm:flex-row items-center sm:items-end justify-between gap-8 sm:gap-4 min-h-[260px] sm:min-h-[290px]">
         {/* LEFT / BOTTOM: Wish You Were Here lyrics */}
         <div className="w-full sm:w-[58%] text-left pt-3 sm:pt-24">
-          <p className="font-serif text-slate-800 dark:text-slate-200 text-[15px] sm:text-[17px] md:text-[18px] leading-[1.6] tracking-normal selection:bg-amber-200 dark:selection:bg-amber-900/50">
+          <p className="font-serif text-slate-800 dark:text-slate-200 text-[15px] sm:text-[17px] md:text-[18px] leading-[1.6] tracking-normal">
             How I wish, how I wish you were here
             <br />
             We&apos;re just two lost souls swimming in a fishbowl

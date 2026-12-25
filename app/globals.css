@@ -33,9 +33,8 @@ body {
 }
 
 .font-handwriting {
-  font-family: var(--font-inter), Arial, sans-serif;
+  font-family: "Comic Sans MS", "Bradley Hand", cursive;
 }
-
 
 h1, h2, h3, .font-serif {
   font-family: var(--font-inter), Arial, sans-serif;

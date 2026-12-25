@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { clerkAppearance } from "@/lib/clerk-appearance";
 import "./globals.css";
@@ -9,21 +9,15 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { ThemeProvider } from "@/components/theme-provider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -210,7 +204,7 @@ export default function RootLayout({
 }) {
   return (
     <ClerkProvider appearance={clerkAppearance}>
-      <html lang="en" suppressHydrationWarning>
+      <html lang="en" className={`${inter.variable} ${geistMono.variable}`} suppressHydrationWarning>
         <head>
           {/* JSON-LD #1: Person Schema — Google Knowledge Panel & Rich Results */}
           <script
@@ -508,13 +502,6 @@ export default function RootLayout({
           <meta name="revisit-after" content="3 days" />
           <meta name="language" content="English" />
           <meta name="copyright" content="Nawaraj Gajurel" />
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-          <link
-            href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap"
-            rel="stylesheet"
-          />
-
           {/* Umami Cloud Analytics */}
           <Script
             defer
@@ -524,7 +511,7 @@ export default function RootLayout({
           />
         </head>
         <body
-          className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} relative antialiased bg-[#fafafa] dark:bg-[#0a0a0a] text-gray-900 dark:text-white selection:bg-gray-200 dark:selection:bg-gray-800`}
+          className="font-sans relative antialiased bg-[#f6f5f3] dark:bg-[#0a0a0a] text-gray-900 dark:text-white selection:bg-[#ffe58a] selection:text-[#3b2f0b] dark:selection:bg-[#8a6d1d] dark:selection:text-white"
         >
           <ThemeProvider
             attribute="class"
@@ -533,12 +520,12 @@ export default function RootLayout({
             disableTransitionOnChange
           >
             {/* Full-site background */}
-            <div className="fixed inset-0 z-0 bg-[#fafafa] dark:bg-[#0a0a0a] transition-colors duration-500" />
+            <div className="fixed inset-0 z-0 bg-[#f6f5f3] dark:bg-[#0a0a0a] transition-colors duration-500" />
 
             <div className="relative z-10 min-h-screen flex flex-col bg-transparent transition-colors duration-500">
               <Navbar />
-              <main className="flex-1 mx-auto max-w-3xl w-full px-4 sm:px-6 lg:px-8">{children}</main>
-              <div className="mx-auto max-w-3xl w-full px-4 sm:px-6 lg:px-8">
+              <main className="flex-1 mx-auto max-w-[760px] w-full px-4 sm:px-6">{children}</main>
+              <div className="mx-auto max-w-[760px] w-full px-4 sm:px-6">
                 <Footer />
               </div>
             </div>

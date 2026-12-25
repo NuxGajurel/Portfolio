@@ -16,7 +16,7 @@ export default function Colophon() {
           </h1>
         </header>
 
-        <div className="space-y-8 text-lg md:text-xl text-gray-600 dark:text-gray-400 leading-relaxed tracking-tight">
+        <div className="space-y-8 text-xl md:text-2xl text-gray-600 dark:text-gray-400 leading-relaxed tracking-tight">
           <p>
             After completing my SEE in 2026, I finished the first version of this site.
             This project represents my early growth, learning, and passion for web development.

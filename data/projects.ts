@@ -7,6 +7,7 @@ export type Project = {
   preview: string;
   date: string;
   url: string;
+  githubUrl?: string;
   color?: string;
 };
 
@@ -34,6 +35,7 @@ export const projects: Project[] = [
     color: "#3b82f6",
     date: "Mar. 2025",
     url: "https://hackathon-webnepal.netlify.app/",
+    githubUrl: "https://github.com/Manish-Tamang/web-nepal.git",
   },
   {
     slug: "saral-sewa",
@@ -46,6 +48,7 @@ export const projects: Project[] = [
     color: "#22c55e",
     date: "Jun. 2025",
     url: "https://saralseewa.vercel.app/",
+    githubUrl: "https://github.com/NuxGajurel/Hackathon.git",
   },
   {
     slug: "bloomhaven",
@@ -82,6 +85,7 @@ export const projects: Project[] = [
     color: "#6366f1",
     date: "Jul. 2026",
     url: "https://github.com/NuxGajurel/HookPilot",
+    githubUrl: "https://github.com/NuxGajurel/HookPilot.git",
   },
   {
     slug: "manish-bhandari",
