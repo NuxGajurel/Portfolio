@@ -64,9 +64,9 @@ const Page = () => {
   };
 
   return (
-    <main className="min-h-screen py-8 px-4 transition-colors duration-500">
+    <main className="min-h-screen py-8 transition-colors duration-500">
       <motion.div
-        className="max-w-2xl mx-auto space-y-8"
+        className="space-y-8"
         initial="hidden"
         animate="visible"
         variants={containerVariants}
@@ -74,8 +74,8 @@ const Page = () => {
 
         {/* Header */}
         <motion.section variants={itemVariants} className="space-y-4">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Contact</h1>
-          <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+          <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">Contact</h1>
+          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
             It&apos;s currently{" "}
             <span className="font-medium text-black dark:text-white">
               {time || "--:--"}
@@ -89,7 +89,7 @@ const Page = () => {
         {/* Contact Form */}
         <motion.section variants={itemVariants} className="space-y-5">
           <div className="space-y-2">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Send me a message</h2>
+            <h2 className="text-[17px] font-semibold text-gray-900 dark:text-white">Send me a message</h2>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
@@ -209,7 +209,7 @@ const Page = () => {
         <motion.section variants={itemVariants} className="space-y-4">
           <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50/60 dark:bg-gray-900/40 p-6 text-center space-y-4">
             <div className="space-y-1">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white" style={{ fontFamily: "Georgia, serif" }}>
+              <h2 className="text-[17px] font-semibold text-gray-900 dark:text-white">
                 Schedule a Call
               </h2>
             </div>

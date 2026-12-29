@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiArrowLeft, FiArrowUpRight, FiMaximize2, FiX } from "react-icons/fi";
+import { ScreenshotStrip } from "@/components/screenshot-strip";
 import { projects } from "@/data/projects";
 
 function formatHost(url: string): string {
@@ -76,11 +77,11 @@ export default function ProjectDetailPage() {
           {project.date.replace(".", "")}
         </p>
 
-        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-gray-900 dark:text-white tracking-tight leading-tight mb-4">
+        <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white mb-4">
           {project.name}
         </h1>
 
-        <p className="text-lg sm:text-xl text-gray-600 dark:text-zinc-300 leading-relaxed max-w-2xl mb-6">
+        <p className="text-[15px] sm:text-base text-gray-600 dark:text-zinc-300 leading-relaxed max-w-2xl mb-6">
           {project.fullDescription || project.description}
         </p>
 
@@ -151,6 +152,16 @@ export default function ProjectDetailPage() {
           </div>
         </button>
       </div>
+
+      {project.screenshots && (
+        <div className="mt-4">
+          <ScreenshotStrip
+            name={project.name}
+            backgroundColor={project.color ?? "#262626"}
+            screenshots={project.screenshots}
+          />
+        </div>
+      )}
 
       {/* Fullscreen Lightbox Modal */}
       <AnimatePresence>

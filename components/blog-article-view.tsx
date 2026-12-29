@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiArrowLeft, FiX } from "react-icons/fi";
 import type { BlogPost } from "@/data/blogs";
+import { BlogEngagement } from "@/components/blog-engagement";
 
 function renderInlineFormatting(text: string): React.ReactNode {
   const parts = text.split(/(`[^`]+`|\*[^*]+\*)/g);
@@ -171,6 +172,8 @@ export default function BlogArticleView({ post }: { post: BlogPost }) {
           {post.readTime}
         </span>
       </div>
+
+      <BlogEngagement slug={post.slug} />
 
       {/* Click-to-zoom Image Modal */}
       {zoomedImage && (

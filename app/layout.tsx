@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -522,7 +522,7 @@ export default function RootLayout({
             {/* Full-site background */}
             <div className="fixed inset-0 z-0 bg-[#f6f5f3] dark:bg-[#0a0a0a] transition-colors duration-500" />
 
-            <div className="relative z-10 min-h-screen flex flex-col bg-transparent transition-colors duration-500">
+            <div className="relative z-10 min-h-screen flex flex-col bg-[#f6f5f3] dark:bg-[#0a0a0a] transition-colors duration-500">
               <Navbar />
               <main className="flex-1 mx-auto max-w-[760px] w-full px-4 sm:px-6">{children}</main>
               <div className="mx-auto max-w-[760px] w-full px-4 sm:px-6">

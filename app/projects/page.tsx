@@ -65,7 +65,7 @@ export default function ProjectsPage() {
       {/* Header */}
       <header className="mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-gray-900 dark:text-white tracking-tight leading-tight">
+          <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
             Projects
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400 sm:text-base max-w-lg">

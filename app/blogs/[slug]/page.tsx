@@ -37,7 +37,7 @@ export async function generateMetadata({
         {
           url: post.coverImage ?? "/blogs/react-learning-guide.jpg",
           width: 1600,
-          height: 900,
+          height: 1000,
           alt: post.title,
         },
       ],

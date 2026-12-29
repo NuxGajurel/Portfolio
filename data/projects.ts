@@ -9,9 +9,27 @@ export type Project = {
   url: string;
   githubUrl?: string;
   color?: string;
+  screenshots?: string[];
 };
 
 export const projects: Project[] = [
+  {
+    slug: "zakka-sendai",
+    name: "Zakka Sendai",
+    description: "A Japan-based shop in Sendai for Nepali and South Asian groceries",
+    fullDescription:
+      "A Japan-based shop in Sendai bringing authentic Nepali and South Asian groceries to the local community.",
+    icon: "/logo (2).jpg",
+    preview: "/Screenshot 2026-12-25 180724.png",
+    screenshots: [
+      "/Screenshot 2026-12-25 180536.png",
+      "/Screenshot 2026-12-25 180610.png",
+      "/Screenshot 2026-12-25 180652.png",
+    ],
+    color: "#14532d",
+    date: "2026",
+    url: "",
+  },
   {
     slug: "mahalaxmi-traders",
     name: "Mahalaxmi Traders",
@@ -32,7 +50,12 @@ export const projects: Project[] = [
       "A dedicated interactive platform built to help students and aspiring developers in Nepal learn modern web technologies. Features curated learning tracks, coding roadmaps, and community resources.",
     icon: "/web.png",
     preview: "/webne.png",
-    color: "#3b82f6",
+    screenshots: [
+      "/Screenshot 2026-12-25 183225.png",
+      "/image.png",
+      "/Screenshot 2026-12-25 183136.png",
+    ],
+    color: "#263449",
     date: "Mar. 2025",
     url: "https://hackathon-webnepal.netlify.app/",
     githubUrl: "https://github.com/Manish-Tamang/web-nepal.git",

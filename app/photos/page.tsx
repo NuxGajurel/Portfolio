@@ -96,7 +96,7 @@ const Page = () => {
           <motion.h1
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-3xl md:text-4xl font-normal tracking-tight mb-3 text-gray-900 dark:text-white"
+            className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white mb-2"
           >
             Photos
           </motion.h1>

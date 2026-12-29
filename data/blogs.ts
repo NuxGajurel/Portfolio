@@ -18,12 +18,163 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "git-habits-that-saved-me-from-losing-work",
+    title: "Git Habits That Saved Me From Losing Work",
+    date: "Dec 29, 2026",
+    isoDate: "2026-12-29T20:00:00+05:45",
+    readTime: "5 min read",
+    coverImage: "/blogs/Main@1x.png",
+    excerpt:
+      "Losing a few hours of code feels awful. These Git habits and a daily workflow help keep work safe and make mistakes easier to undo.",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "Losing a few hours of code feels awful, especially when you can’t remember exactly what you wrote. Git can prevent most of that, but only if you use it before something goes wrong. These are the habits I rely on, and the daily workflow that ties them together.",
+      },
+      {
+        type: "image",
+        src: "/blogs/Main@1x.png",
+        alt: "Git branch workflow showing commits on a feature branch before merging back into main",
+        caption: "A feature branch keeps work separate until it is ready to merge.",
+      },
+      {
+        type: "heading",
+        text: "1. Commit small and often",
+      },
+      {
+        type: "paragraph",
+        text: "A commit is a save point. I commit whenever one small thing works, even if the feature isn’t finished.",
+      },
+      {
+        type: "code",
+        language: "bash",
+        code: `git add -p\ngit commit -m "Validate email on signup form"`,
+      },
+      {
+        type: "paragraph",
+        text: "`git add -p` shows each change to tracked files before staging it, which helps me catch stray debug logs. New files need a plain `git add <file>`.",
+      },
+      {
+        type: "heading",
+        text: "2. Never work directly on main",
+      },
+      {
+        type: "paragraph",
+        text: "Every task gets its own branch, so an experiment can’t break the code that already works.",
+      },
+      {
+        type: "code",
+        language: "bash",
+        code: "git switch -c feature/signup-validation",
+      },
+      {
+        type: "heading",
+        text: "3. Push before stepping away",
+      },
+      {
+        type: "paragraph",
+        text: "A commit only on my laptop is lost if the laptop dies. Pushing keeps a second copy on the remote.",
+      },
+      {
+        type: "code",
+        language: "bash",
+        code: "git push -u origin feature/signup-validation",
+      },
+      {
+        type: "heading",
+        text: "4. Stash instead of discarding",
+      },
+      {
+        type: "paragraph",
+        text: "When I need to switch tasks with half-done work, I stash it. The `-u` flag includes new, untracked files.",
+      },
+      {
+        type: "code",
+        language: "bash",
+        code: `git stash push -u -m "half-done validation"\ngit stash pop`,
+      },
+      {
+        type: "heading",
+        text: "5. Make a backup branch before risky commands",
+      },
+      {
+        type: "paragraph",
+        text: "Before a rebase or reset, I mark where I am. It takes two seconds.",
+      },
+      {
+        type: "code",
+        language: "bash",
+        code: "git branch backup/before-rebase",
+      },
+      {
+        type: "heading",
+        text: "6. Remember the reflog",
+      },
+      {
+        type: "paragraph",
+        text: "If a commit seems to have vanished after a reset or rebase, the reflog usually still has it.",
+      },
+      {
+        type: "code",
+        language: "bash",
+        code: `git reflog\ngit branch rescue <commit-hash>`,
+      },
+      {
+        type: "paragraph",
+        text: "It can’t bring back changes that were never committed or stashed, which is one more reason to commit often.",
+      },
+      {
+        type: "heading",
+        text: "7. Force push carefully",
+      },
+      {
+        type: "paragraph",
+        text: "If I have to rewrite my own branch, I use the safer option. It refuses to overwrite remote work that I haven’t seen yet.",
+      },
+      {
+        type: "code",
+        language: "bash",
+        code: "git push --force-with-lease",
+      },
+      {
+        type: "heading",
+        text: "My daily working flow",
+      },
+      {
+        type: "code",
+        code: "pull main → new branch → code → commit → push → pull request → merge → delete branch",
+      },
+      {
+        type: "code",
+        language: "bash",
+        code: `# Start from the latest main\ngit switch main\ngit pull\n\n# Create a branch\ngit switch -c feature/my-task\n\n# Repeat while working\ngit status\ngit add -p\ngit commit -m "Describe one change"\ngit push -u origin feature/my-task\n\n# Bring in new changes from main\ngit fetch origin\ngit merge origin/main\ngit push`,
+      },
+      {
+        type: "paragraph",
+        text: "Then I open a pull request, read through my own diff, and merge. After that I clean up:",
+      },
+      {
+        type: "code",
+        language: "bash",
+        code: `git switch main\ngit pull\ngit branch -d feature/my-task`,
+      },
+      {
+        type: "heading",
+        text: "Final thought",
+      },
+      {
+        type: "paragraph",
+        text: "None of these habits are advanced. Commit often, branch for every task and push early, and most mistakes become easy to undo. Which Git habit has saved you?",
+      },
+    ],
+  },
+  {
     slug: "agentic-ai-workflows",
     title: "Agentic AI Workflows: The Future of Software Development Is Already Here",
     date: "Dec 14, 2026",
     isoDate: "2026-12-14T10:33:33+05:45",
     readTime: "8 min read",
-    coverImage: "/asaihya.png",
+    coverImage: "/blogs/agentic-ai-cover.png",
     excerpt:
       "Agentic AI can plan, use tools, execute multi-step tasks, evaluate results, and improve along the way. Here is how agentic workflows work and why developers should understand them.",
     blocks: [
@@ -309,6 +460,7 @@ export const blogPosts: BlogPost[] = [
     date: "Dec 11, 2026",
     isoDate: "2026-12-11T09:00:00+05:45",
     readTime: "5 min read",
+    coverImage: "/blogs/before-react-cover.png",
     excerpt:
       "When I first started learning React, I thought memorizing hooks like useState and useEffect was enough. Here are the ten lessons I wish I had known from day one.",
     blocks: [

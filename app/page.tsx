@@ -2,48 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { IoCloseOutline } from "react-icons/io5";
 
+import { FeaturedProjects } from "@/components/featured-projects";
 import { HomeBlogSection } from "@/components/home-blog-section";
-import { projects } from "@/data/projects";
-
-const webNepalProject = projects.find((project) => project.slug === "web-nepal");
-
-if (!webNepalProject) {
-  throw new Error("The Web Nepal project is missing from the project data.");
-}
-
-const featuredProjects = [
-  {
-    slug: "zakka-sendai",
-    year: "2026",
-    name: "Zakka Sendai",
-    description:
-      "A Japan-based shop in Sendai bringing authentic Nepali and South Asian groceries to the local community.",
-    backgroundColor: "#14532d",
-    screenshots: [
-      "/Screenshot 2026-12-25 180724.png",
-      "/Screenshot 2026-12-25 180536.png",
-      "/Screenshot 2026-12-25 180610.png",
-      "/Screenshot 2026-12-25 180652.png",
-    ],
-  },
-  {
-    slug: webNepalProject.slug,
-    year: webNepalProject.date.slice(-4),
-    name: webNepalProject.name,
-    description: webNepalProject.description,
-    backgroundColor: "#263449",
-    screenshots: [
-      webNepalProject.preview,
-      "/Screenshot 2026-12-25 183225.png",
-      "/image.png",
-      "/Screenshot 2026-12-25 183136.png",
-    ],
-  },
-];
+import { TrustedBy } from "@/components/trusted-by";
 
 export default function Home() {
   const [lightboxImage, setLightboxImage] = useState<{
@@ -62,8 +26,8 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="pb-12 pt-5 sm:pb-16 sm:pt-8">
-      <section aria-labelledby="intro-heading" className="pt-8 sm:pt-12">
+    <div className="pb-16 sm:pb-20">
+      <section aria-labelledby="intro-heading" className="pt-10 sm:pt-12">
         <div className="flex items-center gap-4">
           <button
             type="button"
@@ -121,83 +85,8 @@ export default function Home() {
         </p>
       </section>
 
-      <section aria-labelledby="recent-work-heading" className="mt-14 sm:mt-16">
-        <div className="mb-5">
-          <h2
-            id="recent-work-heading"
-            className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white"
-          >
-            Featured work
-          </h2>
-        </div>
-        <div className="space-y-10 sm:space-y-12">
-          {featuredProjects.map((project) => (
-            <article key={project.slug}>
-              <div className="mb-5">
-                <p className="text-sm text-gray-500 dark:text-gray-400 sm:text-base">
-                  {project.year}
-                  <span className="mx-2" aria-hidden="true">·</span>
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {project.name}
-                  </span>
-                </p>
-                <p className="mt-2 text-[15px] leading-6 text-gray-700 dark:text-gray-300">
-                  {project.description}
-                </p>
-              </div>
-              <div
-                role="region"
-                aria-label={`${project.name} screenshots`}
-                tabIndex={0}
-                style={{ scrollbarWidth: "none" }}
-                className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth touch-pan-x [&::-webkit-scrollbar]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-500"
-              >
-                {project.screenshots.map((screenshot, index) => (
-                  <button
-                    key={`${project.slug}-${index}`}
-                    type="button"
-                    onClick={() =>
-                      setLightboxImage({
-                        src: screenshot,
-                        alt: `${project.name} screenshot ${index + 1}`,
-                        backgroundColor: project.backgroundColor,
-                      })
-                    }
-                    aria-label={`View ${project.name} screenshot ${index + 1} full screen`}
-                    style={{ backgroundColor: project.backgroundColor }}
-                    className={`group relative block shrink-0 snap-start cursor-zoom-in overflow-hidden rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-500 ${
-                      project.screenshots.length === 1
-                        ? "aspect-[1.8/1] w-full"
-                        : "aspect-[1.6/1] w-[82%] sm:w-[44%] lg:w-[38%]"
-                    }`}
-                  >
-                    <Image
-                      src={screenshot}
-                      alt={`${project.name} screenshot ${index + 1}`}
-                      fill
-                      sizes={
-                        project.screenshots.length === 1
-                          ? "(max-width: 639px) 90vw, 700px"
-                          : "(max-width: 639px) 82vw, 300px"
-                      }
-                      className="object-contain p-3 sm:p-4"
-                    />
-                  </button>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="mt-5 flex justify-end">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-1 text-sm text-gray-600 transition-colors hover:text-gray-950 dark:text-gray-400 dark:hover:text-white"
-          >
-            See all <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </section>
-
+      <TrustedBy />
+      <FeaturedProjects />
       <HomeBlogSection />
 
       <AnimatePresence>
@@ -254,6 +143,6 @@ export default function Home() {
           </motion.div>
         )}
       </AnimatePresence>
-    </main>
+    </div>
   );
 }

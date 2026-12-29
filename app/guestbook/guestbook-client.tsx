@@ -366,7 +366,7 @@ export default function GuestbookClient() {
       {/* Header */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h1 className="text-4xl sm:text-5xl font-serif text-neutral-900 dark:text-neutral-100 tracking-tight">
+          <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
             Guestbook
           </h1>
           <button
