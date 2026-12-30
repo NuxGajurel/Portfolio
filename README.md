@@ -47,29 +47,11 @@ A personal portfolio for **Nawaraj “Nux” Gajurel**, a full-stack developer f
 
 ```bash
 npm install
-Copy-Item .env.example .env.local
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-The site can be explored without configuring every integration. Add the relevant credentials to `.env.local` to enable the connected features. Restart the development server after changing environment variables.
-
-## Environment variables
-
-Use `.env.example` as the complete variable checklist. Configure credentials only for the services you intend to run:
-
-| Variables | Used for |
-| --- | --- |
-| `RESEND_API_KEY` | Sending contact form messages |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, and the `NEXT_PUBLIC_CLERK_*_URL` values | Guestbook sign-in and authentication |
-| `NEXT_PUBLIC_FIREBASE_*` and `FIREBASE_SERVICE_ACCOUNT_BASE64` | Guestbook, likes, comments, and replies |
-| `NEXT_PUBLIC_ADMIN_EMAIL` | Admin access for the guestbook |
-| `GITHUB_TOKEN`, `GITHUB_USERNAME` | GitHub contributions, repositories, and recent commits |
-| `DAILY_DEV_API_TOKEN` | Daily.dev activity in the dashboard |
-| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami analytics |
-
-Keep `.env.local` and all real credentials private; do not commit them.
 
 ## Useful commands
 
