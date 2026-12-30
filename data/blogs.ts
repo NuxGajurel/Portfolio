@@ -218,9 +218,9 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "image",
-        src: "/asaihya.png",
-        alt: "Agentic AI Workflows infographic covering goals, planning, tools, execution, review, improvement, and future trends",
-        caption: "Agentic AI workflows move beyond a single prompt-response cycle.",
+        src: "/Main.png",
+        alt: "Agentic AI workflow diagram showing the steps from goal and planning through execution, review, and improvement",
+        caption: "A practical workflow for taking an agentic AI task from goal to finish.",
       },
       {
         type: "heading",
@@ -478,9 +478,9 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "image",
-        src: "/blogs/react-learning-guide.jpg",
-        alt: "React Learning Guide — Roadmap from JavaScript fundamentals to building projects",
-        caption: "React Learning Guide — From JavaScript basics to building real projects",
+        src: "/blogs/react-learning-path.png",
+        alt: "A simple React learning path from JavaScript fundamentals through components, state, effects, and small projects",
+        caption: "A simple React learning path: take one step at a time.",
       },
       {
         type: "heading",
@@ -659,12 +659,6 @@ export const blogPosts: BlogPost[] = [
       {
         type: "paragraph",
         text: "Keep things simple until your projects grow.",
-      },
-      {
-        type: "image",
-        src: "/blogs/react-key-concepts.jpg",
-        alt: "React Key Concepts You Must Know — Components, Props, State, Hooks, Folder Structure, and Data Flow",
-        caption: "React — Key Concepts You Must Know at a glance",
       },
       {
         type: "heading",
