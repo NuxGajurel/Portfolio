@@ -1,156 +1,112 @@
-# Nux Gajurel — Portfolio
+# Nux Gajurel — Developer Portfolio
 
-A modern, minimal personal portfolio built with Next.js and TypeScript. Showcasing projects, a photo gallery, a journey timeline, and a contact form powered by EmailJS.
+A personal portfolio for **Nawaraj “Nux” Gajurel**, a full-stack developer from Nepal. The site brings together selected projects, writing, photography, work experience, and ways to get in touch.
 
----
+<p align="center">
+  <img src="public/Screenshot%202026-12-30%20154451.png" alt="Portfolio homepage showing Nux's introduction, client work, and featured projects" width="760">
+</p>
 
-## 📸 Screenshots
+<p align="center">
+  <img src="public/Screenshot%202026-12-30%20154517.png" alt="About page showing Nux's story and work experience" width="760">
+</p>
 
-### Home Page
-![Home Page](./public/home.png)
+## What’s inside
 
-### About Page
-![About Page](./public/about.png)
+- **Home** — Introduction, client highlights, featured projects, and recent writing.
+- **About** — Background, social links, work experience, and education.
+- **Projects** — Project directory and individual project pages.
+- **Blog** — Articles with likes, comments, and replies.
+- **Photos** — A personal photo gallery.
+- **Guestbook** — A community page with sign-in, messages, likes, and replies.
+- **Dashboard** — GitHub and daily.dev activity views.
+- **Contact** — A contact form delivered through Resend, plus a consultation booking link.
+- **Theme switcher** — Light and dark themes.
 
-### Projects Page
-![Projects Page](./public/project.png)
+## Built with
 
----
+| Technology | Use |
+| --- | --- |
+| [Next.js 16](https://nextjs.org/) | App Router, server actions, and API routes |
+| [React 19](https://react.dev/) | UI components |
+| [TypeScript](https://www.typescriptlang.org/) | Typed application code |
+| [Tailwind CSS 4](https://tailwindcss.com/) | Styling |
+| [Framer Motion](https://www.framer.com/motion/) | UI animations |
+| [Clerk](https://clerk.com/) | Authentication |
+| [Firebase](https://firebase.google.com/) | Guestbook and engagement data |
+| [Resend](https://resend.com/) | Contact form email delivery |
+| [next-themes](https://github.com/pacocoursey/next-themes) | Theme preference |
 
-## 🛠️ Tech Stack
+## Run locally
 
-| Technology | Purpose |
-|---|---|
-| [Next.js 16](https://nextjs.org/) | React framework with App Router & Server Actions |
-| [TypeScript](https://www.typescriptlang.org/) | Type-safe JavaScript |
-| [Tailwind CSS v4](https://tailwindcss.com/) | Utility-first CSS styling |
-| [Framer Motion](https://www.framer.com/motion/) | Animations & transitions |
-| [EmailJS](https://www.emailjs.com/) | Contact form email sending (no backend required) |
-| [React Icons](https://react-icons.github.io/react-icons/) | Icon library |
-| [next-themes](https://github.com/pacocoursey/next-themes) | Dark / light mode support |
-| [Google Fonts](https://fonts.google.com/) | Instrument Serif, Playwrite IE, Caveat Brush |
+### Requirements
 
----
+- Node.js **20.9 or later**
+- npm
 
-## ✨ Features
-
-- **Home** — Intro, animated avatar, tech stack marquee, featured projects, photo gallery, and journey timeline
-- **Projects** — Searchable and sortable project showcase with detail views
-- **About** — Personal background and story
-- **Photos** — Gallery of personal moments
-- **Uses** — Gear and software setup
-- **Contact** — Email form connected to EmailJS with success/error feedback
-- **Dark Mode** — Full dark/light theme support
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js `>= 18.x`
-- npm or yarn
-
-### Installation
+### Install and start
 
 ```bash
-# Install dependencies
 npm install
-```
-
-### Development Server
-
-```bash
+Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
-### Production Build
+The site can be explored without configuring every integration. Add the relevant credentials to `.env.local` to enable the connected features. Restart the development server after changing environment variables.
+
+## Environment variables
+
+Use `.env.example` as the complete variable checklist. Configure credentials only for the services you intend to run:
+
+| Variables | Used for |
+| --- | --- |
+| `RESEND_API_KEY` | Sending contact form messages |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, and the `NEXT_PUBLIC_CLERK_*_URL` values | Guestbook sign-in and authentication |
+| `NEXT_PUBLIC_FIREBASE_*` and `FIREBASE_SERVICE_ACCOUNT_BASE64` | Guestbook, likes, comments, and replies |
+| `NEXT_PUBLIC_ADMIN_EMAIL` | Admin access for the guestbook |
+| `GITHUB_TOKEN`, `GITHUB_USERNAME` | GitHub contributions, repositories, and recent commits |
+| `DAILY_DEV_API_TOKEN` | Daily.dev activity in the dashboard |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami analytics |
+
+Keep `.env.local` and all real credentials private; do not commit them.
+
+## Useful commands
+
+```bash
+npm run dev       # Start the development server
+npm run lint      # Run ESLint
+npm run build     # Create a production build
+npm run start     # Serve the production build
+```
+
+## Project layout
+
+```text
+app/
+  about/              About page
+  actions/            Server actions, including contact email
+  api/                GitHub, guestbook, and blog API routes
+  blogs/              Blog index and article pages
+  contact/            Contact form
+  dashboard/          Activity dashboard
+  guestbook/           Guestbook
+  projects/            Project index and detail pages
+  photos/              Photo gallery
+  uses/                Tools and setup
+components/            Shared UI and page sections
+data/                  Project and blog content
+lib/                   Firebase, admin, and engagement helpers
+public/                Images, logos, and static assets
+```
+
+## Production build
 
 ```bash
 npm run build
 npm run start
 ```
 
----
+## Contact
 
-## 📧 EmailJS Setup (Contact Form)
-
-The contact form sends emails via the [EmailJS REST API](https://www.emailjs.com/docs/rest-api/send/). No backend or SMTP server is required.
-
-### 1. Create an EmailJS account
-
-Go to [https://www.emailjs.com/](https://www.emailjs.com/) and sign up for a free account.
-
-### 2. Set up a Service
-
-In your EmailJS dashboard → **Email Services** → Add a new service (e.g., Gmail, Outlook).  
-Copy the **Service ID**.
-
-### 3. Create an Email Template
-
-Go to **Email Templates** → Create a template.  
-Use these template variables in your template body:
-
-```
-From: {{from_name}} <{{from_email}}>
-Subject: {{subject}}
-
-{{message}}
-```
-
-Copy the **Template ID**.
-
-### 4. Get your Public Key
-
-Go to **Account** → **API Keys** → copy your **Public Key**.  
-Optionally, copy your **Private Key** too (required if you enable EmailJS security restrictions).
-
-### 5. Configure Environment Variables
-
-Create or update `.env.local` at the root of the project:
-
-```env
-EMAILJS_SERVICE_ID=your_emailjs_service_id
-EMAILJS_TEMPLATE_ID=your_emailjs_template_id
-EMAILJS_PUBLIC_KEY=your_emailjs_public_key
-EMAILJS_PRIVATE_KEY=your_emailjs_private_key   # optional
-```
-
-> **Note:** Restart the dev server after updating `.env.local`.
-
----
-
-## 📁 Project Structure
-
-```
-portfolio/
-├── app/
-│   ├── about/          # About page
-│   ├── actions/        # Server actions (send-email.ts)
-│   ├── api/            # API routes
-│   ├── blogs/          # Blog section
-│   ├── contact/        # Contact page
-│   ├── photos/         # Photo gallery
-│   ├── projects/       # Projects showcase
-│   ├── uses/           # Uses / gear page
-│   ├── globals.css     # Global styles
-│   ├── layout.tsx      # Root layout
-│   └── page.tsx        # Home page
-├── components/
-│   ├── footer.tsx
-│   ├── journey.tsx     # Timeline journey section
-│   ├── navbar.tsx
-│   ├── tech-marquee.tsx
-│   └── theme-provider.tsx
-├── public/             # Static assets
-├── .env.local          # Environment variables (not committed)
-└── package.json
-```
-
----
-
-## 📄 License
-
-MIT — feel free to use as inspiration for your own portfolio.
+For project inquiries, use the contact form on the site or email [nuxgajurel46@gmail.com](mailto:nuxgajurel46@gmail.com).
