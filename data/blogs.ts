@@ -3,7 +3,17 @@ export type BlogBlock =
   | { type: "paragraph"; text: string; strong?: boolean }
   | { type: "list"; items: string[] }
   | { type: "code"; code: string; language?: string }
-  | { type: "image"; src: string; alt: string; caption?: string };
+  | { type: "image"; src: string; alt: string; caption?: string }
+  | {
+      type: "gallery";
+      images: Array<{
+        src: string;
+        alt: string;
+        caption?: string;
+        fit?: "cover" | "contain";
+      }>;
+      caption?: string;
+    };
 
 export interface BlogPost {
   slug: string;
@@ -17,6 +27,184 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "my-2026-wrapped",
+    title: "My 2026 Wrapped: A Year as a 16-Year-Old Full Stack Developer",
+    date: "Dec 31, 2026",
+    isoDate: "2026-12-31T17:50:40+05:45",
+    readTime: "6 min read",
+    coverImage: "/blogs/2026-wrapped-cover.png",
+    excerpt:
+      "Sixteen, a board exam, a first job, my own portfolio and two more hackathons. A look back at the year that changed how I see what is possible.",
+    blocks: [
+      {
+        type: "paragraph",
+        strong: true,
+        text: "Sixteen. A board exam. A first job. A portfolio of my own. And two hackathons. If someone had shown me this list in January, I wouldn’t have believed it was mine.",
+      },
+      {
+        type: "paragraph",
+        text: "2026 was the kind of year that arrives quietly and leaves with a stack of memories: late-night builds, exam papers, a desk full of code, new teammates, first wins, and plenty of moments that made me realize how much further I still want to go.",
+      },
+      {
+        type: "heading",
+        text: "It started with a hackathon",
+      },
+      {
+        type: "paragraph",
+        text: "While the year was still brand new, I was already building. Godawari Hacks 1.0 was my third hackathon, and I joined a team of four called Team Commit.",
+      },
+      {
+        type: "paragraph",
+        text: "Around the same time, I turned sixteen. Not a bad way to open a year: a new age, a new challenge, and four laptops gathered around the same goal.",
+      },
+      {
+        type: "heading",
+        text: "Then the books took over",
+      },
+      {
+        type: "paragraph",
+        text: "When the hackathon excitement settled, reality called. Class 10 had arrived, and with it came the SEE.",
+      },
+      {
+        type: "paragraph",
+        text: "I put my head down and studied, gave the exam in March, and passed with great marks. Looking back, that season taught me a different kind of discipline: sometimes progress means closing the laptop and giving every bit of attention to the next page.",
+      },
+      {
+        type: "gallery",
+        caption: "Class 10 memories I'll always carry with me.",
+        images: [
+          {
+            src: "/2.jpg",
+            alt: "Two classmates taking a selfie together in their school uniforms",
+          },
+          {
+            src: "/4.jpg",
+            alt: "Two students holding school achievement certificates outside",
+          },
+          {
+            src: "/end.jpg",
+            alt: "Classmates gathered together at a school certificate celebration",
+            fit: "contain",
+          },
+        ],
+      },
+      {
+        type: "heading",
+        text: "The offer that changed my year",
+      },
+      {
+        type: "paragraph",
+        text: "My vacation had barely started when Avyanta Tech offered me an on-site internship as a Full Stack Developer. I said yes.",
+      },
+      {
+        type: "paragraph",
+        text: "For three months, my mentor and seniors taught me far more than I expected. I learned how real projects move, how teams communicate, and how much care sits behind work that looks simple on the outside.",
+      },
+      {
+        type: "paragraph",
+        text: "Then came the promotion: I was no longer an intern, but a full-time Full Stack Developer on the team.",
+      },
+      {
+        type: "gallery",
+        caption: "A glimpse of the work, late-night builds and moments behind 2026.",
+        images: [
+          {
+            src: "/958834712_1107416665720710_5884349757052364522_n.jpg",
+            alt: "A developer desk with a laptop and monitor during a project",
+          },
+          {
+            src: "/958084089_1111965405235081_5512357415291981666_n.jpg",
+            alt: "Laptop displaying a website project in development",
+          },
+          {
+            src: "/avyanta-intern.jpg",
+            alt: "A desk setup at Avyanta Tech with code open on a monitor",
+          },
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Since then, I’ve worked with many people on national and international projects, including Japanese websites. Each project made me a little better, and each new connection opened another door.",
+      },
+      {
+        type: "heading",
+        text: "August: my own corner of the internet",
+      },
+      {
+        type: "paragraph",
+        text: "Around August, I started freelancing and released my portfolio, [nuxgajurel.com](https://nuxgajurel.com). Seeing my own work gathered into one space felt special.",
+      },
+      {
+        type: "paragraph",
+        text: "Then the numbers surprised me. Within 30 days of the release, the portfolio reached 2.95k views from more than 25 countries.",
+      },
+      {
+        type: "paragraph",
+        strong: true,
+        text: "People I had never met, in places I had never been, were looking at my work.",
+      },
+      {
+        type: "heading",
+        text: "Putting words next to code",
+      },
+      {
+        type: "paragraph",
+        text: "Building wasn’t enough; I wanted to share what I was learning too. I started writing on daily.dev and on my own blog at [nuxgajurel.com/blogs](https://nuxgajurel.com/blogs).",
+      },
+      {
+        type: "paragraph",
+        text: "Writing made me slow down and understand my work more clearly. A lesson feels different when you have to explain why it matters.",
+      },
+      {
+        type: "heading",
+        text: "Back where the year began",
+      },
+      {
+        type: "paragraph",
+        text: "My fourth hackathon brought me full circle. This time I teamed up with Puskar Dai.",
+      },
+      {
+        type: "paragraph",
+        text: "The excitement was familiar, but I wasn’t the same builder who had entered the year. I arrived with a year of real work behind me—and a much clearer idea of what I still needed to learn.",
+      },
+      {
+        type: "heading",
+        text: "2026 in five lines",
+      },
+      {
+        type: "list",
+        items: [
+          "*Hackathons:* my third and fourth.",
+          "*Study:* SEE passed with great marks.",
+          "*Career:* intern to full-time Full Stack Developer at Avyanta Tech.",
+          "*On my own:* freelancing, plus a portfolio seen in 25+ countries.",
+          "*Writing:* daily.dev and my own blog.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Thank you, 2026",
+      },
+      {
+        type: "paragraph",
+        text: "To my mentor, my seniors, my teammates, Puskar Dai, and everyone who trusted me with work or gave my pages a few minutes: thank you.",
+      },
+      {
+        type: "paragraph",
+        text: "This year taught me that age doesn’t have to set the starting line. Show up. Stay curious. Take the chance when it comes.",
+      },
+      {
+        type: "paragraph",
+        strong: true,
+        text: "I still have a lot to learn, and that’s the exciting part.",
+      },
+      {
+        type: "paragraph",
+        text: "See you in 2027.",
+      },
+    ],
+  },
   {
     slug: "git-habits-that-saved-me-from-losing-work",
     title: "Git Habits That Saved Me From Losing Work",

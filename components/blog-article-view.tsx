@@ -8,8 +8,22 @@ import type { BlogPost } from "@/data/blogs";
 import { BlogEngagement } from "@/components/blog-engagement";
 
 function renderInlineFormatting(text: string): React.ReactNode {
-  const parts = text.split(/(`[^`]+`|\*[^*]+\*)/g);
+  const parts = text.split(/(\[[^\]]+\]\([^)\s]+\)|`[^`]+`|\*[^*]+\*)/g);
   return parts.map((part, idx) => {
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (linkMatch) {
+      return (
+        <a
+          key={idx}
+          href={linkMatch[2]}
+          target={linkMatch[2].startsWith("http") ? "_blank" : undefined}
+          rel={linkMatch[2].startsWith("http") ? "noopener noreferrer" : undefined}
+          className="text-blue-600 dark:text-blue-400 underline underline-offset-2 decoration-blue-300/70 dark:decoration-blue-500/50 hover:text-blue-700 dark:hover:text-blue-300"
+        >
+          {linkMatch[1]}
+        </a>
+      );
+    }
     if (part.startsWith("`") && part.endsWith("`")) {
       return (
         <code
@@ -154,6 +168,51 @@ export default function BlogArticleView({ post }: { post: BlogPost }) {
                     className="w-full h-auto object-contain"
                   />
                 </button>
+                {block.caption && (
+                  <figcaption className="mt-2.5 text-center text-xs text-gray-400 dark:text-zinc-500">
+                    {block.caption}
+                  </figcaption>
+                )}
+              </figure>
+            );
+          }
+
+          if (block.type === "gallery") {
+            return (
+              <figure key={idx} className="my-8 w-full">
+                <div className="grid grid-cols-3 gap-2 sm:gap-4">
+                  {block.images.map((image, imageIdx) => (
+                    <button
+                      type="button"
+                      key={image.src}
+                      onClick={() =>
+                        setZoomedImage({
+                          src: image.src,
+                          alt: image.alt,
+                          caption: image.caption,
+                        })
+                      }
+                      className={`block w-full aspect-[4/5] overflow-hidden rounded-lg border border-gray-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm hover:shadow-md transition-shadow cursor-zoom-in ${
+                        image.fit === "contain" ? "p-1.5 sm:p-2" : ""
+                      }`}
+                      aria-label={`Zoom image: ${image.alt}`}
+                    >
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={600}
+                        height={750}
+                        sizes="(max-width: 639px) 30vw, 210px"
+                        className={`h-full w-full ${
+                          image.fit === "contain"
+                            ? "object-contain"
+                            : "object-cover"
+                        }`}
+                        priority={imageIdx === 0}
+                      />
+                    </button>
+                  ))}
+                </div>
                 {block.caption && (
                   <figcaption className="mt-2.5 text-center text-xs text-gray-400 dark:text-zinc-500">
                     {block.caption}
