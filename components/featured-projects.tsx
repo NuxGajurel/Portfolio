@@ -44,7 +44,7 @@ export function FeaturedProjects() {
                   />
                 </span>
                 <span className="block">
-                  <span className="block text-[15px] font-semibold text-gray-900 group-hover:underline group-hover:underline-offset-4 dark:text-white">
+                  <span className="block text-[15px] font-semibold text-gray-900 dark:text-white">
                     {project.name}
                   </span>
                   <span className="mt-1.5 line-clamp-3 text-[15px] leading-6 text-gray-600 dark:text-gray-300">

@@ -33,7 +33,7 @@ export const blogPosts: BlogPost[] = [
     date: "Dec 31, 2026",
     isoDate: "2026-12-31T17:50:40+05:45",
     readTime: "6 min read",
-    coverImage: "/blogs/2026-wrapped-cover.png",
+    coverImage: "/blogs/2026-wrapped-front-cover.png",
     excerpt:
       "Sixteen, a board exam, a first job, my own portfolio and two more hackathons. A look back at the year that changed how I see what is possible.",
     blocks: [

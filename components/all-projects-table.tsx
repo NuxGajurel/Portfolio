@@ -211,7 +211,7 @@ export default function AllProjectsTable() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 group/link max-w-full"
                   >
-                    <span className="text-sm sm:text-base font-normal text-gray-900 dark:text-gray-100 group-hover/link:underline underline-offset-4 decoration-gray-400 dark:decoration-zinc-500 transition-colors truncate">
+                    <span className="truncate text-sm font-normal text-gray-900 transition-colors dark:text-gray-100 sm:text-base">
                       {repo.name}
                     </span>
                     {repo.primaryLanguage && (

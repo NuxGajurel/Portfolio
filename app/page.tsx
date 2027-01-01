@@ -67,22 +67,14 @@ export default function Home() {
         </div>
 
         <div className="mt-8 space-y-3 text-[15px] leading-7 text-gray-600 dark:text-gray-300 sm:mt-9">
-          <p>Hello, नमस्कार</p>
           <p>
-            i&apos;m a curious builder who learns by making things,
-            breaking them, and figuring out how to put them back together.
-          </p>
-          <p>
-            i love minimalist design, expressive typography, thoughtful
-            details, and creative ideas. i believe great digital experiences
-            come from the balance of simplicity, creativity, and purpose.
+            I&apos;m a curious builder who learns by making things, breaking
+            them, and figuring out how to put them back together. I love
+            minimalist design, expressive typography, thoughtful details, and
+            creative ideas.
           </p>
         </div>
 
-        <p className="mt-6 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-          open to freelance work
-        </p>
       </section>
 
       <TrustedBy />

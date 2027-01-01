@@ -12,13 +12,13 @@ export function BlogCard({ post, className = "" }: { post: BlogPost; className?:
       href={`/blogs/${post.slug}`}
       className={`block overflow-hidden rounded-md border border-gray-200 bg-white transition duration-300 hover:-translate-y-1.5 dark:border-zinc-800 dark:bg-[#161616] ${className}`}
     >
-      <span className="relative block aspect-[1.6/1] border-b border-gray-200 dark:border-zinc-800">
+      <span className="relative block aspect-[1.6/1] border-b border-gray-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
         <Image
           src={post.coverImage ?? "/blogs/react-learning-guide.jpg"}
           alt=""
           fill
           sizes="(max-width: 639px) 92vw, 350px"
-          className="object-cover"
+          className="object-contain"
         />
       </span>
       <span className="block p-5">
