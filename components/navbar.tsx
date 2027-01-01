@@ -15,6 +15,7 @@ const navLinks = [
   { name: "Home", path: "/" },
   { name: "Blog", path: "/blogs" },
   { name: "Projects", path: "/projects" },
+  { name: "Commits", path: "/commits" },
   { name: "About", path: "/about" },
   { name: "Photos", path: "/photos" },
   { name: "Dashboard", path: "/dashboard" },
